@@ -73,7 +73,7 @@
         <a class="btn btn-line" href="index.html#demo">View the Wazuh demo</a>
       </div>
     </div>
-    <canvas class="model" data-3d="watch" aria-hidden="true"></canvas>
+    <figure class="sample"><figcaption>Example of one morning<small>Made-up data</small></figcaption><ul><li><b class="tag lo">Closed</b><div><p lang="en">Logon Failure - Unknown user or bad password</p><span>An employee mistyped a password</span></div></li><li><b class="tag mid">Checked</b><div><p lang="en">Integrity checksum changed.</p><span>A planned change, confirmed by the administrator</span></div></li><li><b class="tag hi">Escalated</b><div><p lang="en">sshd: brute force trying to get access to the system.</p><span>Message with a recommendation sent to the customer</span></div></li></ul></figure>
   </div>
 </section>
 
@@ -95,25 +95,27 @@
 
 <section>
   <div class="wrap">
-    <h2>When the system works, and when the analyst does</h2>
+    <h2>What to expect from monitoring</h2>
     <div class="sla">
       <figure class="week">
         <div class="week-days" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
-        <div class="week-row"><b>Automated alerts</b><div class="bars"><span class="all">24 hours, all 7 days</span></div></div>
-        <div class="week-row"><b>Analyst</b><div class="bars"><span>on business days</span></div></div>
+        <div class="week-row"><b>Automated alerting</b><div class="bars"><span class="all">24 hours, all 7 days</span></div></div>
+        <div class="week-row"><b>Analyst review</b><div class="bars"><span>on business days</span></div></div>
         <figcaption>We have no analysts on duty at night, on weekends or on holidays. At those times only the automated alerts are working.</figcaption>
       </figure>
       <div class="sla-cols">
         <dl class="terms">
-          <div><dt>Automated alerts</dt><dd>24/7, by email, as soon as a rule for a serious event fires</dd></div>
+          <div><dt>Automated alerting</dt><dd>24/7, by email, as soon as a rule for a serious event fires</dd></div>
           <div><dt>Analyst review</dt><dd>on business days<span data-block hidden>, <span data-fill="support.reviewFrequency"></span></span></dd></div>
           <div data-block hidden><dt>Working hours</dt><dd data-fill="support.hours"></dd></div>
-          <div><dt>Escalation</dt><dd>we report real threats to you by email, at the latest by the end of the next business day</dd></div>
+          <div><dt>Incident escalation</dt><dd>by email, according to the agreed service level; as standard, at the latest by the end of the next business day</dd></div>
           <div data-block hidden><dt>Critical alerts</dt><dd data-fill="support.criticalResponse"></dd></div>
           <div data-block hidden><dt>Escalation contact</dt><dd data-fill="support.escalationContact"></dd></div>
+          <div><dt>Security report</dt><dd>every month, in plain language</dd></div>
+          <div><dt>Minimum contract</dt><dd>3 months, then you can cancel with 30 days' notice</dd></div>
         </dl>
         <div>
-          <h4>Not included</h4>
+          <h4 role="heading" aria-level="3">Not included</h4>
           <ul class="not">
             <li>analysts on duty 24/7</li>
             <li>running the incident response and forensics</li>
@@ -132,7 +134,7 @@
     <h2>What you receive</h2>
     <div>
       <ul class="rules"><li>Automated alerts by email, 24/7.</li><li>A message from the analyst when a threat is real.</li><li>A monthly report in plain language.</li><li>Full access to the platform: Wazuh and the logs are on your server.</li></ul>
-      <dl class="terms boxed"><div><dt>Price</dt><dd>€7 per device per month, at least €150 per month, plus the one-time deployment from €490. <a href="index.html#calc">Calculate the price</a></dd></div></dl>
+      <dl class="terms boxed"><div><dt>Price</dt><dd>€7 per device per month, at least €150 per month (the minimum applies up to 21 devices), plus the one-time deployment from €490. <a href="index.html#calc">Calculate the price</a></dd></div></dl>
     </div>
   </div>
 </section>

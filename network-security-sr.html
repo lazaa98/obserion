@@ -73,7 +73,7 @@
         <a class="btn btn-line" href="assessments-sr.html">Procena sajber bezbednosti</a>
       </div>
     </div>
-    <canvas class="model" data-3d="bricks" aria-hidden="true"></canvas>
+    <figure class="sample"><figcaption>Primer pravila između mreža<small>Izmišljeni podaci</small></figcaption><ul><li><b class="tag ok">Dozvoljeno</b><div><p>Zaposleni preko VPN-a → poslovna aplikacija</p><span>Uz drugi faktor prijave</span></div></li><li><b class="tag ok">Dozvoljeno</b><div><p>Kamere → snimač</p><span>Ništa drugo ne mogu da dosegnu</span></div></li><li><b class="tag hi">Blokirano</b><div><p>Gosti → serveri</p><span>Gosti imaju samo internet</span></div></li><li><b class="tag hi">Blokirano</b><div><p>Internet → upravljanje firewallom</p><span>Upravljanje samo iz interne mreže</span></div></li></ul></figure>
   </div>
 </section>
 
@@ -89,7 +89,7 @@
 <section class="wash">
   <div class="wrap">
     <h2>Šta obuhvata</h2>
-    <dl class="rows"><div><dt>FortiGate konfiguracija</dt><dd>Pravila koja propuštaju samo potreban saobraćaj i pristup upravljanju samo za one kojima treba.</dd></div><div><dt>VPN</dt><dd>Udaljeni pristup za zaposlene i veze između lokacija.</dd></div><div><dt>Segmentacija mreže</dt><dd>Serveri, računari, gosti i uređaji poput kamera u odvojenim mrežama.</dd></div><div><dt>IPS profili</dt><dd>Prepoznavanje i blokiranje poznatih obrazaca napada u saobraćaju koji prolazi kroz firewall.</dd></div><div><dt>Hardening sistema</dt><dd>Podešavanja servera i računara prema CIS preporukama.</dd></div><div><dt>Krajnji uređaji</dt><dd>Wazuh agent prati prijave, izmene fajlova i poznate ranjivosti. Ne zamenjuje antivirus.</dd></div><div><dt>Povezivanje sa SIEM-om</dt><dd>Logove sa firewalla povezujemo u Wazuh. <a href="sr.html#detection">Kako izgleda takav alarm</a></dd></div></dl>
+    <dl class="rows"><div><dt>Konfiguracija Fortinet firewalla</dt><dd>FortiGate pravila koja propuštaju samo potreban saobraćaj i IPS profili koji prepoznaju i blokiraju poznate obrasce napada.</dd></div><div><dt>VPN i bezbedan pristup</dt><dd>Udaljeni pristup za zaposlene i veze između lokacija, a pristup upravljanju samo za one kojima treba.</dd></div><div><dt>Segmentacija mreže</dt><dd>Serveri, računari, gosti i uređaji poput kamera u odvojenim mrežama.</dd></div><div><dt>Provera pravila na firewallu</dt><dd>Pregledamo postojeća pravila i predlažemo koja da suzite, spojite ili uklonite.</dd></div><div><dt>Hardening servera i računara</dt><dd>Podešavanja prema CIS preporukama.</dd></div><div><dt>Povezivanje sa Wazuh-om</dt><dd>Logove sa firewalla povezujemo u vaš SIEM, ako ga imate. <a href="sr.html#detection">Kako izgleda takav alarm</a></dd></div></dl>
   </div>
 </section>
 

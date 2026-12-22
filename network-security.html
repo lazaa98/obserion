@@ -73,7 +73,7 @@
         <a class="btn btn-line" href="assessments.html">Cybersecurity assessments</a>
       </div>
     </div>
-    <canvas class="model" data-3d="bricks" aria-hidden="true"></canvas>
+    <figure class="sample"><figcaption>Example rules between networks<small>Made-up data</small></figcaption><ul><li><b class="tag ok">Allow</b><div><p>Employees over VPN → business application</p><span>With a second login factor</span></div></li><li><b class="tag ok">Allow</b><div><p>Cameras → recorder</p><span>They cannot reach anything else</span></div></li><li><b class="tag hi">Block</b><div><p>Guests → servers</p><span>Guests get internet access only</span></div></li><li><b class="tag hi">Block</b><div><p>Internet → firewall management</p><span>Management only from the internal network</span></div></li></ul></figure>
   </div>
 </section>
 
@@ -89,7 +89,7 @@
 <section class="wash">
   <div class="wrap">
     <h2>What it includes</h2>
-    <dl class="rows"><div><dt>FortiGate configuration</dt><dd>Rules that allow only the traffic you need, and management access only for those who need it.</dd></div><div><dt>VPN</dt><dd>Remote access for employees and connections between sites.</dd></div><div><dt>Network segmentation</dt><dd>Servers, computers, guests and devices such as cameras on separate networks.</dd></div><div><dt>IPS profiles</dt><dd>Recognizing and blocking known attack patterns in the traffic that passes through the firewall.</dd></div><div><dt>System hardening</dt><dd>Server and computer settings according to CIS recommendations.</dd></div><div><dt>Endpoints</dt><dd>The Wazuh agent watches logins, file changes and known vulnerabilities. It does not replace an antivirus.</dd></div><div><dt>SIEM integration</dt><dd>We connect the firewall logs to Wazuh. <a href="index.html#detection">What such an alert looks like</a></dd></div></dl>
+    <dl class="rows"><div><dt>Fortinet firewall configuration</dt><dd>FortiGate rules that allow only the traffic you need, and IPS profiles that recognize and block known attack patterns.</dd></div><div><dt>VPN and access security</dt><dd>Remote access for employees and connections between sites, with management access only for those who need it.</dd></div><div><dt>Network segmentation</dt><dd>Servers, computers, guests and devices such as cameras on separate networks.</dd></div><div><dt>Firewall policy review</dt><dd>We go through the existing rules and suggest which ones to narrow, merge or remove.</dd></div><div><dt>Server and computer hardening</dt><dd>Settings according to CIS recommendations.</dd></div><div><dt>Connection to Wazuh</dt><dd>We connect the firewall logs to your SIEM, if you have one. <a href="index.html#detection">What such an alert looks like</a></dd></div></dl>
   </div>
 </section>
 

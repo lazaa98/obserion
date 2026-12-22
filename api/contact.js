@@ -31,6 +31,20 @@ function tooMany(ip, now) {
   return times.length > MAX_PER_WINDOW;
 }
 
+/* Spam protection, besides the hidden field and the limit above: the request must come from a page of
+   this site, not sooner than 3 seconds after the page was opened, and with at most 3 links. */
+const MIN_SECONDS = 3, MAX_LINKS = 3;
+function fromThisSite(req) {
+  try {
+    return new URL(req.headers.origin).host === (req.headers['x-forwarded-host'] || req.headers.host);
+  } catch (e) { return false; }
+}
+function looksLikeSpam(body) {
+  if (body.website) return true;                                            /* a field people cannot see */
+  if (typeof body.seconds !== 'number' || !(body.seconds >= MIN_SECONDS)) return true;
+  return typeof body.message === 'string' && (body.message.match(/https?:\/\/|www\./gi) || []).length > MAX_LINKS;
+}
+
 function check(body) {
   const data = {}, invalid = [];
   for (const key of Object.keys(LIMITS)) {
@@ -60,21 +74,22 @@ module.exports = async function handler(req, res) {
   }
   if (!/^application\/json\b/i.test(req.headers['content-type'] || '')) return answer(415, { ok: false, error: 'json_only' });
 
-  let body;
-  try { body = req.body; } catch (e) { body = null; }      /* Vercel throws here when the JSON is broken */
-  if (!body || typeof body !== 'object' || Array.isArray(body)) return answer(400, { ok: false, error: 'invalid', fields: [] });
-
-  /* a field people cannot see; only bots fill it in */
-  if (body.website) return answer(400, { ok: false, error: 'rejected' });
-
-  const { data, invalid } = check(body);
-  if (invalid.length) return answer(400, { ok: false, error: 'invalid', fields: invalid });
+  if (!fromThisSite(req)) return answer(403, { ok: false, error: 'other_site' });
 
   const key = process.env.RESEND_API_KEY, from = process.env.CONTACT_FROM;
   if (!key || !from) {
     console.error('Contact form: RESEND_API_KEY or CONTACT_FROM is not set, so the inquiry was not sent.');
     return answer(503, { ok: false, error: 'not_configured' });
   }
+
+  let body;
+  try { body = req.body; } catch (e) { body = null; }      /* Vercel throws here when the JSON is broken */
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return answer(400, { ok: false, error: 'invalid', fields: [] });
+
+  if (looksLikeSpam(body)) return answer(400, { ok: false, error: 'rejected' });
+
+  const { data, invalid } = check(body);
+  if (invalid.length) return answer(400, { ok: false, error: 'invalid', fields: invalid });
 
   const ip = String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim();
   if (tooMany(ip, Date.now())) return answer(429, { ok: false, error: 'too_many' });

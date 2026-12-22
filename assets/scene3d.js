@@ -260,8 +260,6 @@ void main(){
   const lapBase=rbox(1.9,.11,1.24,.055,4),lapLid=rbox(1.9,1.2,.09,.045,4),lapScreen=rbox(1.72,1.02,.03,.015,3),keys=rbox(1.5,.03,.56,.015,3);
   const tower=rbox(.66,1.42,1.05,.15,4),wall=rbox(1.2,.32,.82,.12,4),line=rbox(.62,.075,.03,.015,3);
   const dial=torus(1.62,.075,120,22),hourBar=rbox(.12,.34,.12,.06,4);
-  const board=rbox(1.95,2.5,.16,.08,4),paper=rbox(1.66,2.08,.05,.02,3),clip=rbox(.72,.24,.24,.1,4),entry=rbox(.86,.085,.04,.02,3);
-  const brick=rbox(.84,.4,.46,.1,4),halfBrick=rbox(.4,.4,.46,.1,4);
   const led=(M,on,c)=>draw(bead,mul(M,S(.036)),{mode:4,c:on?c||C.sky:C.off});
 
   function stack(t,n,M,dark){
@@ -314,35 +312,6 @@ void main(){
       const F=mul(G,T(1.0,.16,.85));
       draw(wall,F,{c:C.amber,metal:.12,gloss:.7});
       for(let q=0;q<4;q++)led(mul(F,T(-.33+q*.17,0,.412)),still||Math.sin(t*(3+q)+q*3)>-.2,C.white);
-    },
-    /* Assess: a checklist that fills in; one item turns out to be a finding */
-    checklist(s,t){
-      view(camera([0,.7,8],[0,.04,0],1.75,1.42,s.w/s.h),1);
-      const G=mul(RX(-.12+s.gy*.12),RY(-.42+s.gx*.35+Math.sin(t*.6)*.05)),u=still?9:t%10;
-      shadow(mul(G,T(.1,-.16,-.5),S(1.5,1.75,1)),.6,[0,0,.004]);
-      draw(board,G,{c:C.steel,metal:.5,gloss:.68});
-      draw(paper,mul(G,T(0,-.08,.1)),{c:C.pale,gloss:.35});
-      draw(clip,mul(G,T(0,1.17,.12)),{c:C.blue,metal:.4,gloss:.8});
-      for(let i=0;i<4;i++){
-        const k=clamp((u-.8-i*.9)*2.4,0,1)*(still?1:1-clamp((u-9.3)/.6,0,1)),D=mul(G,T(0,.6-i*.46,.14));
-        draw(bead,mul(D,T(-.52,0,.02),S(.11+.045*k)),{c:C.steel.map((v,q)=>mix(v,(i===2?C.amber:C.blue)[q],k)),metal:.15,gloss:.85});
-        draw(entry,mul(D,T(.2-(i%2)*.06,0,0)),{s:[1-(i%2)*.14,1,1],c:C.off.map((v,q)=>mix(v,C.navy[q],k)),gloss:.5});
-      }
-    },
-    /* Protect: a wall; what does not belong bounces off it */
-    bricks(s,t){
-      view(camera([0,1.5,8],[.1,.02,.2],1.95,1.35,s.w/s.h),.95);
-      const G=mul(RX(.06+s.gy*.1),RY(-.62+s.gx*.35+Math.sin(t*.55)*.05)),u=still?.62:(t*.34)%1,near=1-Math.min(1,Math.abs(u-.5)*9);
-      shadow(mul(G,T(.1,-1.0,.3),RX(-Math.PI/2),S(2,1.3,1)),.7,[0,0,.004]);
-      for(let r=0;r<4;r++){
-        const y=-.72+r*.46,odd=r%2,row=odd?[[-1.1,1],[-.44,0],[.44,0],[1.1,1]]:[[-.88,0],[0,0],[.88,0]];
-        row.forEach((b,i)=>{
-          const hit=r===2&&i===1&&!still?near:0,blue=(r*3+i)%4===1;
-          draw(b[1]?halfBrick:brick,mul(G,T(b[0],y,-.09*hit)),{c:(blue?C.blue:C.silver).map((v,q)=>mix(v,C.sky[q],hit*.8)),metal:.4,gloss:.7});
-        });
-      }
-      const z=u<.5?mix(3,.36,Math.pow(u*2,1.2)):mix(.36,2.6,(u-.5)*2),y=u<.5?.2:.2+Math.sin((u-.5)*2*Math.PI)*.42;
-      draw(bead,mul(G,T(u<.5?0:(u-.5)*1.1,y,z),S(.15*clamp(Math.min(u,1-u)*9,0,1)+.001)),{c:C.amber,metal:.1,gloss:.85});
     },
     server(s,t){
       view(camera([0,2.6,7.4],[0,.52,0],1.8,1.3,s.w/s.h),.95);

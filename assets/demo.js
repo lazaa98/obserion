@@ -13,12 +13,12 @@
     ?' Uz upravljano praćenje, analitičar ga pregleda najkasnije do kraja sledećeg radnog dana.'
     :' With managed monitoring, an analyst reviews it by the end of the next business day.';
   const T=sr?{
-    idle:'Nema napada u toku.',run:'Napad je u toku…',
+    idle:'Nema napada u toku. Pokrenite primer iznad i pratite nove alarme.',run:'Napad je u toku…',
     brute:['Alarm je poslat na email. Adresa '+SRC_BRUTE+' nije blokirana jer je active response isključen.','Active response je blokirao adresu '+SRC_BRUTE+'. Alarm je poslat na email.'],
     ransom:['Alarm je poslat na email, a fajl nije uklonjen jer je active response isključen. Pravila prepoznaju sumnjivo ponašanje, ali ne garantuju da će svaki ransomware biti otkriven.','Active response je uklonio fajl koji je VirusTotal prepoznao kao zlonameran. Alarm je poslat na email. Potpuno nov fajl VirusTotal možda ne bi prepoznao.'],
     recon:['Alarm je poslat na email. Adresa '+SRC_SCAN+' nije blokirana jer je active response isključen.','Active response je blokirao adresu '+SRC_SCAN+'. Alarm je poslat na email.']
   }:{
-    idle:'No attack in progress.',run:'Attack in progress…',
+    idle:'No attack in progress. Launch an example above and watch the new alerts.',run:'Attack in progress…',
     brute:['An alert was sent by email. '+SRC_BRUTE+' was not blocked because active response is off.','Active response blocked '+SRC_BRUTE+'. An alert was sent by email.'],
     ransom:['An alert was sent by email, but the file was not removed because active response is off. The rules recognize suspicious behavior; they cannot guarantee that every ransomware is detected.','Active response removed a file that VirusTotal recognized as malicious. An alert was sent by email. VirusTotal might not recognize a brand new file.'],
     recon:['An alert was sent by email. '+SRC_SCAN+' was not blocked because active response is off.','Active response blocked '+SRC_SCAN+'. An alert was sent by email.']
@@ -152,7 +152,6 @@
   /* the table shows two tactics at most, the alert document shows them all */
   const tactics=m=>{const t=[...new Set(m.flatMap(x=>TQ[x][1].split(', ')))];return t.length?t.slice(0,2).join(', ')+(t.length>2?' +'+(t.length-2):''):'-';};
   const tags=s=>s?s.split(',').map(x=>"<span class='wz-tag'>"+esc(x)+'</span>').join(''):'-';
-  const head=(h,s)=>"<h4 class='wz-h'>"+h+"</h4><p class='wz-sub'>"+s+'</p>';
   const panel=(h,body,cls)=>"<div class='wz-panel "+(cls||'')+"'><div class='wz-panel-h'>"+h+'</div>'+body+'</div>';
   const stats=list=>"<div class='wz-stats'>"+list.map(x=>"<div><span>"+x[0]+"</span><b class='"+(x[2]||'')+"'>"+x[1]+'</b></div>').join('')+'</div>';
   const table=(cols,rows,id)=>"<div class='wz-scroll'><table class='wz-table'><thead><tr>"+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody'+(id?" id='"+id+"'":'')+'>'+rows+'</tbody></table></div>';
@@ -241,6 +240,21 @@
     return Object.entries(t).sort((a,b)=>b[1]-a[1]);
   }
   const MODULES=[['sca','Configuration Assessment'],['malware','Malware Detection'],['fim','File Integrity Monitoring'],['th','Threat Hunting'],['vuln','Vulnerability Detection'],['mitre','MITRE ATT&amp;CK'],['pci','PCI DSS'],['gdpr','GDPR']];
+  /* one line about each page; it stays in place while the page below it scrolls */
+  const ABOUT={
+    home:'Agents and alerts in the last 24 hours',
+    th:'Alerts from all agents in the last 24 hours',
+    fim:'Latest changes to monitored files',
+    malware:'Alerts from VirusTotal, active response and custom ransomware rules',
+    pci:'Alerts tagged with related PCI DSS requirements. Tags support an audit; they do not mean compliance',
+    gdpr:'Alerts tagged with related GDPR articles. Tags support an audit; they do not mean compliance',
+    vuln:'Known vulnerabilities, matched from the software inventory and public vulnerability data',
+    mitre:'Alerts in the last 24 hours by technique',
+    sca:'Agent settings compared with CIS benchmarks',
+    agents:'Agents, their groups and status',
+    rules:'Part of the ruleset used in this demo',
+    status:'Wazuh server services'
+  };
   const PAGES={
     home(){
       const act=AGENTS.filter(a=>a.st==='active').length,l12=sum(h=>h.l12),med=sum(h=>h.lv[2]+h.lv[3])-l12;
@@ -250,45 +264,41 @@
     },
     th(){
       const l12=sum(h=>h.l12);
-      const tabs="<div class='wz-tabs'><button data-tab='dash' aria-pressed='"+(tab==='dash')+"'>Dashboard</button><button data-tab='events' aria-pressed='"+(tab==='events')+"'>Events</button></div>";
-      if(tab==='events')return tabs+panel('Security alerts',alertTable(alerts));
+      /* the same totals above both tabs */
+      const totals=stats([['Total',num(total()),'blue'],['Level 12 or above alerts',num(l12),l12?'bad':'blue'],['Authentication failure',num(sum(h=>h.fail)),'bad'],['Authentication success',num(sum(h=>h.ok)),'blue']]);
+      if(tab==='events')return totals+panel('Security alerts',alertTable(alerts));
       const mt=mitreTotals().slice(0,5),pairs=[];
       for(let i=0;i<24;i+=2)pairs.push({label:hour(hours[i].t),v:TOP.map(a=>hours[i].ag[a.name]+hours[i+1].ag[a.name])});
-      return tabs+stats([['Total',num(total()),'blue'],['Level 12 or above alerts',num(l12),l12?'bad':'blue'],['Authentication failure',num(sum(h=>h.fail)),'bad'],['Authentication success',num(sum(h=>h.ok)),'blue']])
+      return totals
         +"<div class='wz-row r21'>"+panel('Alerts level evolution',stacked('area','Alerts per hour by rule level',hours.map(h=>({label:hour(h.t),v:h.lv})),LEVEL_NAME,LEVEL_COL))
         +panel('MITRE ATT&amp;CK',donut(mt.map(m=>TQ[m[0]][0]),mt.map(m=>m[1]),CAT),'opt')+'</div>'
         +"<div class='wz-row r12 opt'>"+panel('Top 5 agents',donut(TOP.map(a=>a.name),TOP.map(a=>sum(h=>h.ag[a.name])),CAT))
         +panel('Alerts evolution - Top 5 agents',stacked('bars','Alerts every two hours by agent',pairs,TOP.map(a=>a.name),CAT))+'</div>'
         +panel('Security alerts',alertTable(alerts.slice(0,5)));
     },
-    fim(){return head('File Integrity Monitoring','Latest changes to monitored files')+panel('Events',alertTable(alerts.filter(a=>a.fim),'fim'));},
-    malware(){return head('Malware Detection','Alerts from VirusTotal, active response and custom ransomware rules')+panel('Events',alertTable(alerts.filter(a=>/virustotal|ransomware/.test(R[a.r].g))));},
-    pci(){return head('PCI DSS','Latest alerts tagged with related PCI DSS requirements. Tags support an audit; they do not mean compliance')+panel('Events',alertTable(alerts.filter(a=>R[a.r].pci),'pci'));},
-    gdpr(){return head('GDPR','Latest alerts tagged with related GDPR articles. Tags support an audit; they do not mean compliance')+panel('Events',alertTable(alerts.filter(a=>R[a.r].gd),'gdpr'));},
+    fim(){return panel('Events',alertTable(alerts.filter(a=>a.fim),'fim'));},
+    malware(){return panel('Events',alertTable(alerts.filter(a=>/virustotal|ransomware/.test(R[a.r].g))));},
+    pci(){return panel('Events',alertTable(alerts.filter(a=>R[a.r].pci),'pci'));},
+    gdpr(){return panel('Events',alertTable(alerts.filter(a=>R[a.r].gd),'gdpr'));},
     vuln(){
       const n=s=>VULNS.filter(v=>v[4]===s).length;
-      return head('Vulnerability Detection','Known vulnerabilities, matched from the software inventory and public vulnerability data')
-        +stats([['Critical',n('Critical'),'bad'],['High',n('High')],['Medium',n('Medium')],['Low',n('Low')]])
+      return stats([['Critical',n('Critical'),'bad'],['High',n('High')],['Medium',n('Medium')],['Low',n('Low')]])
         +panel('Inventory',table(['Vulnerability','Package','Version','Agent','Severity','CVSS'],VULNS.map(v=>"<tr><td class='wz-link'>"+v[0]+'</td><td>'+v[1]+'</td><td>'+v[2]+'</td><td>'+v[3]+'</td><td>'+v[4]+'</td><td>'+v[5].toFixed(1)+'</td></tr>').join('')));
     },
     mitre(){
-      return head('MITRE ATT&amp;CK','Alerts in the last 24 hours by technique')
-        +panel('Techniques',table(['ID','Technique','Tactic(s)','Alerts'],mitreTotals().map(m=>"<tr><td class='wz-link'>"+m[0]+'</td><td>'+TQ[m[0]][0]+'</td><td>'+TQ[m[0]][1]+'</td><td>'+num(m[1])+'</td></tr>').join('')));
+      return panel('Techniques',table(['ID','Technique','Tactic(s)','Alerts'],mitreTotals().map(m=>"<tr><td class='wz-link'>"+m[0]+'</td><td>'+TQ[m[0]][0]+'</td><td>'+TQ[m[0]][1]+'</td><td>'+num(m[1])+'</td></tr>').join('')));
     },
     sca(){
-      return head('Configuration Assessment','Agent settings compared with CIS benchmarks')
-        +panel('Policies',table(['Policy','Agent','Passed','Failed','Not applicable','Score'],SCA.map(s=>'<tr><td>'+s[0]+'</td><td>'+s[1]+'</td><td>'+s[2]+'</td><td>'+s[3]+'</td><td>'+s[4]+'</td><td><b>'+Math.round(s[2]/(s[2]+s[3])*100)+'%</b></td></tr>').join('')));
+      return panel('Policies',table(['Policy','Agent','Passed','Failed','Not applicable','Score'],SCA.map(s=>'<tr><td>'+s[0]+'</td><td>'+s[1]+'</td><td>'+s[2]+'</td><td>'+s[3]+'</td><td>'+s[4]+'</td><td><b>'+Math.round(s[2]/(s[2]+s[3])*100)+'%</b></td></tr>').join('')));
     },
     agents(){
-      return head('Endpoints','Agents, their groups and status')
-        +panel('Agents ('+AGENTS.length+')',table(['ID','Name','IP address','Group(s)','Operating system','Version','Status'],AGENTS.map(a=>'<tr><td>'+a.id+"</td><td class='wz-link'>"+a.name+'</td><td>'+a.ip+'</td><td>'+tags(a.grp)+'</td><td>'+a.os+'</td><td>'+a.ver+"</td><td><span class='wz-dot "+a.st+"'></span>"+a.st+'</td></tr>').join('')));
+      return panel('Agents ('+AGENTS.length+')',table(['ID','Name','IP address','Group(s)','Operating system','Version','Status'],AGENTS.map(a=>'<tr><td>'+a.id+"</td><td class='wz-link'>"+a.name+'</td><td>'+a.ip+'</td><td>'+tags(a.grp)+'</td><td>'+a.os+'</td><td>'+a.ver+"</td><td><span class='wz-dot "+a.st+"'></span>"+a.st+'</td></tr>').join('')));
     },
     rules(){
-      return head('Rules','Part of the ruleset used in this demo')
-        +panel("Rules <input id='wzFilter' type='search' placeholder='Filter, for example sshd' aria-label='Filter rules'>",table(['ID','Description','Groups','Level','File'],ruleRows(''),'wzRules'));
+      return panel("Rules <input id='wzFilter' type='search' placeholder='Filter, for example sshd' aria-label='Filter rules'>",table(['ID','Description','Groups','Level','File'],ruleRows(''),'wzRules'));
     },
     status(){
-      return head('Status','Wazuh server services')+stats([['Events decoded (24h)','2,418,907'],['Average events per second','28'],['Alerts written (24h)',num(total())],['Cluster','Disabled']])
+      return stats([['Events decoded (24h)','2,418,907'],['Average events per second','28'],['Alerts written (24h)',num(total())],['Cluster','Disabled']])
         +panel('Services',table(['Service','Status'],DAEMONS.map(d=>'<tr><td>'+d+"</td><td><span class='wz-dot active'></span>running</td></tr>").join('')));
     }
   };
@@ -299,20 +309,31 @@
       ||"<tr><td colspan='5' class='wz-empty'>No rules match your filter</td></tr>";
   }
 
-  /* ---------- window ---------- */
+  /* ---------- window ----------
+     The window has a fixed height (demo.css). The top bar, the side menu, the line with the tabs and
+     the message at the bottom stay in place; only .wz-view scrolls. */
   const NAV=[['',[['home','Overview']]],['Endpoint security',[MODULES[0],MODULES[1],MODULES[2]]],['Threat intelligence',[MODULES[3],MODULES[4],MODULES[5]]],['Security operations',[MODULES[6],MODULES[7]]],['Agents management',[['agents','Summary']]],['Server management',[['rules','Rules'],['status','Status']]]];
   const NAMES=Object.fromEntries(NAV.flatMap(g=>g[1]));NAMES.agents='Endpoints';
   app.innerHTML="<div class='wz-top'><button class='wz-burger' aria-expanded='false' aria-label='Menu'>☰</button><span class='wz-logo'>wazuh<i>.</i></span><span class='wz-crumb'></span><span class='wz-sim'>"+(sr?'Simulirani podaci':'Simulated data')+"</span><span class='wz-range'>Last 24 hours</span></div>"
-    +"<div class='wz-body'><nav class='wz-nav' aria-label='Wazuh demo'>"+NAV.map(g=>(g[0]?'<p>'+g[0]+'</p>':'')+g[1].map(p=>"<button data-page='"+p[0]+"'>"+p[1]+'</button>').join('')).join('')+"</nav><div class='wz-main'></div></div>";
-  const main=app.querySelector('.wz-main'),crumb=app.querySelector('.wz-crumb'),burger=app.querySelector('.wz-burger');
+    +"<div class='wz-body'><nav class='wz-nav' aria-label='Wazuh demo'>"+NAV.map(g=>(g[0]?'<p>'+g[0]+'</p>':'')+g[1].map(p=>"<button data-page='"+p[0]+"'>"+p[1]+'</button>').join('')).join('')+"</nav><div class='wz-main'><div class='wz-head'></div><div class='wz-view' tabindex='0' role='region'></div></div></div>"
+    +"<p class='wz-say' id='demoStatus' role='status' lang='"+(sr?'sr-Latn':'en')+"'></p>";
+  const view=app.querySelector('.wz-view'),head=app.querySelector('.wz-head'),crumb=app.querySelector('.wz-crumb'),burger=app.querySelector('.wz-burger');
   const showNav=on=>{app.classList.toggle('nav-open',on);burger.setAttribute('aria-expanded',on);};
 
+  /* opens a page or a tab, from its top */
+  function go(p,t){
+    page=p;tab=t||tab;
+    crumb.innerHTML=NAMES[p];view.setAttribute('aria-label',crumb.textContent);
+    head.innerHTML='<p>'+ABOUT[p]+'</p>'+(p==='th'?"<div class='wz-tabs'>"+[['dash','Dashboard'],['events','Events']].map(x=>"<button data-tab='"+x[0]+"' aria-pressed='"+(tab===x[0])+"'>"+x[1]+'</button>').join('')+'</div>':'');
+    app.querySelectorAll('.wz-nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.page===p));
+    showNav(false);render();view.scrollTop=0;
+    if(view.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)view.animate([{opacity:.25},{opacity:1}],{duration:180,easing:'ease-out'});
+  }
+  /* draws the open page again, for example when a new alert arrives; the scroll position stays */
   function render(){
     plots=[];
-    main.innerHTML=PAGES[page]();
-    crumb.innerHTML=NAMES[page];
-    app.querySelectorAll('.wz-nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.page===page));
-    main.querySelectorAll('.wz-area').forEach(hover);
+    view.innerHTML=PAGES[page]();
+    view.querySelectorAll('.wz-area').forEach(hover);
     const f=document.getElementById('wzFilter');
     if(f)f.addEventListener('input',()=>{document.getElementById('wzRules').innerHTML=ruleRows(f.value);});
   }
@@ -320,9 +341,9 @@
   app.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
     const d=b.dataset;
-    if(d.page){page=d.page;showNav(false);render();}
-    else if(d.tab){tab=d.tab;render();main.querySelector("[data-tab='"+tab+"']").focus();}
-    else if(d.u){const u=+d.u;open.has(u)?open.delete(u):open.add(u);render();main.querySelector("[data-u='"+u+"']").focus();}
+    if(d.page)go(d.page);
+    else if(d.tab){go('th',d.tab);head.querySelector("[data-tab='"+tab+"']").focus({preventScroll:true});}
+    else if(d.u){const u=+d.u;open.has(u)?open.delete(u):open.add(u);render();view.querySelector("[data-u='"+u+"']").focus({preventScroll:true});}
   });
 
   /* ---------- attacks ---------- */
@@ -339,18 +360,19 @@
   const status=document.getElementById('demoStatus'),arBox=document.getElementById('demoAr');
   const starts=[...document.querySelectorAll('[data-attack]')];
   const lock=on=>{running=on;starts.forEach(b=>{b.disabled=on;});arBox.disabled=on;};
-  function say(t,cls){status.textContent=t;status.className='demo-status '+(cls||'');}
+  function say(t,cls){status.textContent=t;status.className='wz-say '+(cls||'');}
   function run(key){
     if(running)return;
     const at=ATTACKS[key],ar=arBox.checked,steps=at.steps.concat(ar?at.ar:at.noAr||[]);
     lock(true);say(T.run,'on');
-    page='th';tab='dash';showNav(false);render();
+    go('th','events');                       /* new alerts appear at the top of this list */
+    if(app.getBoundingClientRect().bottom>innerHeight)app.scrollIntoView({block:'end'});
     steps.forEach(s=>timers.push(setTimeout(()=>add(Object.assign({},s[1]),true),s[0])));
     timers.push(setTimeout(()=>{lock(false);say(T[key][ar?1:0]+review,'done');},steps[steps.length-1][0]+700));
   }
   function reset(){
     timers.forEach(clearTimeout);timers=[];lock(false);
-    page='th';tab='dash';seed();say(T.idle);render();
+    seed();say(T.idle);go('th','dash');
   }
   starts.forEach(b=>b.addEventListener('click',()=>run(b.dataset.attack)));
   document.getElementById('demoReset').addEventListener('click',reset);

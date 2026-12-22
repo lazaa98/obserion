@@ -58,21 +58,12 @@
     document.body.append(bar);
   }
 
-  /* ---------- examples of detection: one tab per example ---------- */
-  document.querySelectorAll('[role=tablist]').forEach(list=>{
-    const tabs=[...list.querySelectorAll('[role=tab]')];
-    const show=(tab,focus)=>{
-      tabs.forEach(x=>{const on=x===tab;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
-      if(focus)tab.focus();
-    };
-    tabs.forEach((x,i)=>{
-      x.addEventListener('click',()=>show(x));
-      x.addEventListener('keydown',e=>{
-        const to={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];
-        if(to!==undefined){e.preventDefault();show(tabs[(to+tabs.length)%tabs.length],true);}
-      });
-    });
-  });
+  /* ---------- workflow: the chosen example is shown in all four stages ---------- */
+  const flow=document.getElementById('workflow'),picks=[...document.querySelectorAll('[data-show]')];
+  picks.forEach(b=>b.addEventListener('click',()=>{
+    picks.forEach(x=>x.setAttribute('aria-pressed',x===b));
+    flow.querySelectorAll('.ex').forEach(x=>x.classList.toggle('on',x.dataset.ex===b.dataset.show));
+  }));
 
   /* menu on small screens */
   const btn=document.getElementById('menuBtn'),menu=document.getElementById('menu');
@@ -82,19 +73,6 @@
     menu.addEventListener('click',e=>{if(e.target.closest('a'))set(false);});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){set(false);btn.focus();}});
   }
-
-  /* cards lean towards the pointer */
-  if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)
-    document.querySelectorAll('.plan,.plate,blockquote').forEach(el=>{
-      const set=(x,y,on)=>{
-        el.style.setProperty('--ry',(x*7).toFixed(2)+'deg');el.style.setProperty('--rx',(-y*5).toFixed(2)+'deg');
-        el.style.setProperty('--mx',(x*50+50)+'%');el.style.setProperty('--my',(y*50+50)+'%');
-        el.classList.toggle('lean',on);
-      };
-      el.addEventListener('pointermove',e=>{const b=el.parentElement.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight;
-        set(((e.clientX-b.left-el.offsetLeft+el.parentElement.offsetLeft)/w)*2-1,((e.clientY-b.top-el.offsetTop+el.parentElement.offsetTop)/h)*2-1,true);});
-      el.addEventListener('pointerleave',()=>set(0,0,false));
-    });
 
   /* price calculator: same prices as in the two plans above it */
   const range=document.getElementById('devices');
@@ -140,6 +118,7 @@
     many:'Primili smo previše poruka sa vaše mreže. Pokušajte ponovo za desetak minuta ili nam pišite direktno.',
     net:'Nema odgovora sa servera. Proverite internet vezu i pokušajte ponovo, ili nam pišite direktno.',
     off:'Slanje preko sajta trenutno ne radi. Pošaljite nam istu poruku emailom.',
+    spam:'Zaštita od spama je zaustavila poruku. Pošaljite nam je emailom.',
     subject:'Upit',labels:['Ime','Email','Kompanija','Broj uređaja','Usluga']
   }:{
     name:'Enter your name.',email:'Enter a valid email address, for example name@company.com.',service:'Choose a service.',long:'This text is too long.',
@@ -147,9 +126,10 @@
     many:'We received too many messages from your network. Try again in about ten minutes, or write to us directly.',
     net:'The server did not answer. Check your internet connection and try again, or write to us directly.',
     off:'Sending from the website is not working at the moment. Please send us the same message by email.',
+    spam:'Our spam protection stopped this message. Please send it by email.',
     subject:'Inquiry',labels:['Name','Email','Company','Number of devices','Service']
   };
-  const NAMES=['name','email','company','devices','service','message'];
+  const NAMES=['name','email','company','devices','service','message'],opened=performance.now();
   function mark(n,text){
     const f=field(n),note=el('e-'+n);
     f.toggleAttribute('aria-invalid',!!text);if(text)f.setAttribute('aria-invalid','true');
@@ -180,11 +160,14 @@
     sent.hidden=failed.hidden=true;
     if(!report({name:wrong('name'),email:wrong('email')}))return;
     button.disabled=true;button.textContent=T.sending;form.setAttribute('aria-busy','true');
+    /* the server refuses forms sent within 3 seconds of opening the page, as bots do; a quick person just waits */
+    const age=performance.now()-opened;
+    if(age<3500)await new Promise(r=>setTimeout(r,3500-age));
     const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),15000);
     let status=0,answer={};
     try{
       const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},signal:stop.signal,
-        body:JSON.stringify({name:val('name'),email:val('email'),company:val('company'),devices:val('devices'),service:val('service'),message:val('message'),website:val('website'),lang:sr?'sr':'en'})});
+        body:JSON.stringify({name:val('name'),email:val('email'),company:val('company'),devices:val('devices'),service:val('service'),message:val('message'),website:val('website'),seconds:Math.floor((performance.now()-opened)/1000),lang:sr?'sr':'en'})});
       status=r.status;answer=await r.json().catch(()=>({}));
     }catch(err){}
     clearTimeout(timer);
@@ -193,7 +176,7 @@
     if(status===200&&answer.ok===true){form.reset();sent.hidden=false;sent.focus();return;}
     const bad=answer.error==='invalid'&&answer.fields?answer.fields.filter(n=>NAMES.includes(n)):[];
     if(bad.length){report(Object.fromEntries(bad.map(n=>[n,wrong(n)||(n==='email'?T.email:n==='service'?T.service:T.long)])));return;}
-    fail(status===429?T.many:status?T.off:T.net);
+    fail(status===429?T.many:answer.error==='rejected'?T.spam:status?T.off:T.net);
   });
 
   copy.addEventListener('click',async()=>{

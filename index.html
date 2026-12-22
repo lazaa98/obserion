@@ -98,44 +98,28 @@
 <section class="services dark" id="services">
   <div class="wrap">
     <h2>Assess, protect, monitor</h2>
-    <p class="lead">Start with what you need now.</p>
+    <p class="lead">Wazuh SIEM with managed monitoring is our core service. You can also start with an assessment or with your network.</p>
     <div class="pillars">
       <article class="pillar">
-        <canvas data-3d="checklist" aria-hidden="true"></canvas>
+        <span class="tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg></span>
         <h3>Assess</h3>
-        <p>Where you are exposed and what to fix first.</p>
-        <ul>
-          <li>Cybersecurity assessment</li>
-          <li>Infrastructure audit</li>
-          <li>Vulnerability assessment</li>
-          <li>Security configuration review</li>
-        </ul>
-        <a class="more" href="assessments.html">How an assessment works</a>
+        <p>Security assessments, audits and vulnerability identification, so you know what to fix first.</p>
+        <ul><li>Infrastructure and firewall reviews</li><li>Vulnerability assessment</li><li>Security hardening recommendations</li></ul>
+        <a class="more" href="assessments.html">How an assessment works<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </article>
       <article class="pillar">
-        <canvas data-3d="bricks" aria-hidden="true"></canvas>
+        <span class="tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
         <h3>Protect</h3>
-        <p>A network and systems set up so that an attack is harder to carry out and easier to notice.</p>
-        <ul>
-          <li>Wazuh SIEM implementation</li>
-          <li>Fortinet firewall configuration</li>
-          <li>Network security, VPN and segmentation</li>
-          <li>System hardening and endpoint security</li>
-        </ul>
-        <a class="more" href="network-security.html">Network and firewall</a>
-        <a class="more" href="#how">How we deploy the SIEM</a>
+        <p>Wazuh implementation, Fortinet and network security, on your own infrastructure.</p>
+        <ul><li>Wazuh SIEM implementation</li><li>Fortinet firewall configuration</li><li>VPN, access and network segmentation</li></ul>
+        <a class="more" href="#how">How we deploy Wazuh<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </article>
       <article class="pillar">
-        <canvas data-3d="watch" aria-hidden="true"></canvas>
+        <span class="tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span>
         <h3>Monitor</h3>
-        <p>Alerts arrive automatically, and on business days an analyst checks what really matters.</p>
-        <ul>
-          <li>Managed security monitoring</li>
-          <li>Threat detection and alert investigation</li>
-          <li>Escalation by email</li>
-          <li>Monthly report</li>
-        </ul>
-        <a class="more" href="monitoring.html">How monitoring works</a>
+        <p>Managed security monitoring, detection and investigation, so important alerts do not go unread.</p>
+        <ul><li>Automated alerts, 24/7</li><li>Alert investigation on business days</li><li>Escalation and a monthly report</li></ul>
+        <a class="more" href="monitoring.html">How monitoring works<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </article>
     </div>
   </div>
@@ -154,7 +138,6 @@
       <button type="button" id="demoReset">Start over</button>
       <label class="demo-ar"><input type="checkbox" id="demoAr">Active response (only on your written request)</label>
     </div>
-    <p class="demo-status" id="demoStatus" role="status"></p>
     <div class="wz" id="wzApp"><p class="wz-off">The demo needs JavaScript. Without it, you can still see the example alerts below.</p></div>
   </div>
 </section>
@@ -173,9 +156,14 @@
       <li><h3>Active response, optional</h3><p>Automatic blocking, for example of an address that is guessing passwords. Enabled only on your written request.</p><div class="alert lo" lang="en"><b title="Level 3">3</b><span>Host Blocked by firewall-drop Active Response</span><small>651</small></div></li>
     </ul>
     <h3 class="sub">The server you need</h3>
+    <p class="lead">These are guideline values from the Wazuh 4.14 documentation, for 90 days of alerts. The real size depends on the number of events and on how long you keep the data.</p>
     <div class="plates">
       <div class="plate"><canvas data-3d="rack" data-units="2" aria-hidden="true"></canvas><h4>Up to 25 devices</h4><dl><div><dd>4</dd><dt>vCPU</dt></div><div><dd>8</dd><dt>GB of memory</dt></div><div><dd>50</dd><dt>GB of disk for 90 days of alerts</dt></div></dl></div>
       <div class="plate"><canvas data-3d="rack" data-units="4" aria-hidden="true"></canvas><h4>26–50 devices</h4><dl><div><dd>8</dd><dt>vCPU</dt></div><div><dd>8</dd><dt>GB of memory</dt></div><div><dd>100</dd><dt>GB of disk for 90 days of alerts</dt></div></dl></div>
+    </div>
+    <div class="note after-plans">
+      <p><b>Alerts and raw logs are not the same.</b> By default Wazuh keeps alerts, that is, events that triggered a rule. All raw logs are kept only if archiving is turned on, and that needs much more disk.</p>
+      <p><b>Wazuh 5, released in December 2026, needs more:</b> 8 GB of memory and 120 GB of disk for up to 25 devices, and 16 GB and 160 GB for <span class="nb">26–50.</span> The disk size includes the operating system.</p>
     </div>
   </div>
 </section>
@@ -183,36 +171,67 @@
 <section class="deep dark" id="detection">
   <div class="wrap">
     <h2>From a log entry to a decision</h2>
-    <p class="lead">The tools we work with, and three examples of how a log entry becomes an alert.</p>
-    <ul class="stack">
-      <li><h3>Suricata</h3><p>Inspects network traffic and reports known suspicious patterns.</p></li>
-      <li><h3>Fortinet</h3><p>The FortiGate firewall allows or blocks traffic and sends its logs.</p></li>
-      <li><h3>Wazuh</h3><p>Collects events from devices and the network, compares them with rules and raises alerts.</p></li>
-      <li><h3>Elastic</h3><p>Search, analysis and visualization of logs.</p></li>
-    </ul>
-    <div class="tabs" role="tablist" aria-label="Detection examples">
-      <button type="button" role="tab" id="t-x-ssh" aria-controls="x-ssh" aria-selected="true">SSH password guessing</button>
-      <button type="button" role="tab" id="t-x-vpn" aria-controls="x-vpn" aria-selected="false" tabindex="-1">Firewall VPN logins</button>
-      <button type="button" role="tab" id="t-x-ids" aria-controls="x-ids" aria-selected="false" tabindex="-1">Network scan</button>
+    <p class="lead">Wazuh turns logs into alerts around the clock. On business days an analyst turns the important alerts into decisions. Pick an example and follow it through all four stages.</p>
+    <div class="tabs" role="group" aria-label="Detection examples">
+      <button type="button" data-show="ssh" aria-pressed="true">SSH password guessing</button>
+      <button type="button" data-show="vpn" aria-pressed="false">Firewall VPN logins</button>
+      <button type="button" data-show="ids" aria-pressed="false">Network scan</button>
     </div>
-    <div class="traces">
-      <div class="trace" role="tabpanel" id="x-ssh" aria-labelledby="t-x-ssh">
-        <div class="stage"><h3>Log entry</h3><pre lang="en" tabindex="0">sshd[2417]: <mark>Failed password</mark> for root from <mark>203.0.113.45</mark> port 51544 ssh2</pre></div>
-        <div class="stage"><h3>Wazuh rule</h3><div class="alert mid" lang="en"><b title="Level 10">10</b><span>sshd: brute force trying to get access to the system. Authentication failed.</span><small>5763</small></div><p>Fires when rule 5760 records 8 failed logins from the same address within 120 seconds.</p></div>
-        <div class="stage"><h3>MITRE ATT&amp;CK</h3><ul class="tech" lang="en"><li><b>T1110</b> Brute Force</li></ul><p>Tactic: Credential Access</p></div>
-        <div class="stage"><h3>What the analyst checks</h3><p>Whether a successful login followed the failed ones (rule 5715), and whether SSH has to be reachable from the internet at all.</p></div>
+    <div class="workflow" id="workflow">
+      <div class="phase auto">
+        <p class="phase-name"><b>Automated</b> 24 hours, 7 days a week</p>
+        <ol>
+          <li class="step">
+            <span class="node"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
+            <h3>Data collection</h3>
+            <p>Logs and telemetry from computers, servers, firewalls and network devices.</p>
+            <ul class="tools"><li>Wazuh agents</li><li>FortiGate</li><li>Suricata</li></ul>
+            <div class="exs"><h4>Log entry</h4>
+            <div class="ex on" data-ex="ssh"><pre lang="en" tabindex="0">sshd[2417]: <mark>Failed password</mark> for root from <mark>203.0.113.45</mark> port 51544 ssh2</pre></div>
+            <div class="ex" data-ex="vpn"><pre lang="en" tabindex="0">type="event" subtype="vpn" action="<mark>ssl-login-fail</mark>" remip=<mark>198.51.100.20</mark> user="mpetrovic"</pre></div>
+            <div class="ex" data-ex="ids"><pre lang="en" tabindex="0">{"event_type":"<mark>alert</mark>", "src_ip":"<mark>198.51.100.20</mark>", "dest_port":1433, "alert":{"signature": "ET SCAN Suspicious inbound to MSSQL port 1433"}}</pre></div>
+            </div>
+          </li>
+          <li class="step">
+            <span class="node"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62a10 10 0 1 0 19.02-1.27"/><path d="M16.24 7.76a6 6 0 1 0-8.01 8.91"/><path d="M12 18h.01"/><path d="M17.99 11.66a6 6 0 0 1-2.22 5.01"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></svg></span>
+            <h3>Detection</h3>
+            <p>Wazuh rules compare and correlate events, and raise an alert when something looks suspicious.</p>
+            <ul class="tools"><li>Wazuh rules</li><li>MITRE ATT&amp;CK</li></ul>
+            <div class="exs"><h4>Wazuh rule</h4>
+            <div class="ex on" data-ex="ssh"><div class="alert mid" lang="en"><b title="Level 10">10</b><span>sshd: brute force trying to get access to the system. Authentication failed.</span><small>5763</small></div><p>Fires when rule 5760 records 8 failed logins from the same address within 120 seconds.</p><p class="tech" lang="en"><b>T1110</b> Brute Force</p></div>
+            <div class="ex" data-ex="vpn"><div class="alert mid" lang="en"><b title="Level 7">7</b><span>Fortigate: Multiple firewall SSL VPN failed login events from same source.</span><small>81615</small></div><p>Fires when rule 81614 records 18 failed logins from the same address within 45 seconds.</p><p class="tech" lang="en"><b>T1110</b> Brute Force<br><b>T1133</b> External Remote Services</p></div>
+            <div class="ex" data-ex="ids"><div class="alert lo" lang="en"><b title="Level 3">3</b><span>Suricata: Alert - ET SCAN Suspicious inbound to MSSQL port 1433</span><small>86601</small></div><p>The built-in rule gives every Suricata alert level 3. For important signatures we add a rule with a higher level and a MITRE tag.</p><p class="tech" lang="en"><b>T1595</b> Active Scanning</p></div>
+            </div>
+          </li>
+        </ol>
       </div>
-      <div class="trace" role="tabpanel" id="x-vpn" aria-labelledby="t-x-vpn" hidden>
-        <div class="stage"><h3>Log entry</h3><pre lang="en" tabindex="0">type="event" subtype="vpn" action="<mark>ssl-login-fail</mark>" remip=<mark>198.51.100.20</mark> user="mpetrovic"</pre></div>
-        <div class="stage"><h3>Wazuh rule</h3><div class="alert mid" lang="en"><b title="Level 7">7</b><span>Fortigate: Multiple firewall SSL VPN failed login events from same source.</span><small>81615</small></div><p>Fires when rule 81614 records 18 failed logins from the same address within 45 seconds.</p></div>
-        <div class="stage"><h3>MITRE ATT&amp;CK</h3><ul class="tech" lang="en"><li><b>T1110</b> Brute Force</li><li><b>T1133</b> External Remote Services</li></ul><p>Tactics: Credential Access, Persistence, Initial Access</p></div>
-        <div class="stage"><h3>What the analyst checks</h3><p>Whether the account is real and locked, whether the same address shows up on other systems, and whether the VPN uses a second login factor.</p></div>
-      </div>
-      <div class="trace" role="tabpanel" id="x-ids" aria-labelledby="t-x-ids" hidden>
-        <div class="stage"><h3>Log entry</h3><pre lang="en" tabindex="0">{"event_type":"<mark>alert</mark>","src_ip":"<mark>198.51.100.20</mark>","dest_port":443,"alert":{"signature":"<mark>ET SCAN Nmap Scripting Engine User-Agent Detected</mark>"}}</pre></div>
-        <div class="stage"><h3>Wazuh rule</h3><div class="alert lo" lang="en"><b title="Level 3">3</b><span>Suricata: Alert - ET SCAN Nmap Scripting Engine User-Agent Detected</span><small>86601</small></div><p>The built-in rule gives every Suricata alert the same low level 3. Signatures that matter to you need an additional rule with a higher level.</p></div>
-        <div class="stage"><h3>MITRE ATT&amp;CK</h3><ul class="tech" lang="en"><li><b>T1595</b> Active Scanning</li></ul><p>Tactic: Reconnaissance. The built-in rule does not carry this tag; the additional rule adds it.</p></div>
-        <div class="stage"><h3>What the analyst checks</h3><p>What was scanned, whether any service answered, and whether a login attempt followed the scan.</p></div>
+      <div class="handoff"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><p>An analyst takes over</p></div>
+      <div class="phase human">
+        <p class="phase-name"><b>Analyst</b> on business days</p>
+        <ol start="3">
+          <li class="step">
+            <span class="node"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M10.3 15H7a4 4 0 0 0-4 4v2"/><circle cx="17" cy="17" r="3"/><path d="m21 21-1.9-1.9"/></svg></span>
+            <h3>Analysis</h3>
+            <p>An analyst reviews and investigates the alerts, and decides what matters.</p>
+            <ul class="tools"><li>Wazuh</li><li>Elastic</li></ul>
+            <div class="exs"><h4>What the analyst checks</h4>
+            <div class="ex on" data-ex="ssh"><p>Did a successful login follow the failed ones (rule 5715)?</p><p>Does SSH have to be reachable from the internet at all?</p></div>
+            <div class="ex" data-ex="vpn"><p>Is the account real, and is it locked?</p><p>Does the same address show up on other systems?</p><p>Does the VPN use a second login factor?</p></div>
+            <div class="ex" data-ex="ids"><p>Can the database be reached from the internet, and did it answer?</p><p>Did a login attempt follow the scan?</p></div>
+            </div>
+          </li>
+          <li class="step last">
+            <span class="node"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></svg></span>
+            <h3>Response</h3>
+            <p>Relevant incidents are escalated to you, with clear recommendations.</p>
+            <ul class="tools"><li>Email</li><li>Monthly report</li></ul>
+            <div class="exs"><h4>The decision</h4>
+            <div class="ex on" data-ex="ssh"><p class="verdict esc">Escalated</p><p>Recommendation: allow SSH only over VPN, and use keys instead of passwords.</p></div>
+            <div class="ex" data-ex="vpn"><p class="verdict esc">Escalated</p><p>Recommendation: turn on a second login factor. If any login succeeded, change the password right away.</p></div>
+            <div class="ex" data-ex="ids"><p class="verdict">Not escalated</p><p>The port is closed and nothing followed, so no action is needed.</p></div>
+            </div>
+          </li>
+        </ol>
       </div>
     </div>
     <p class="note">These are examples, not customer data. The IP addresses come from ranges reserved for documentation. Rule numbers and levels are from the official Wazuh 4.12 ruleset.</p>
@@ -242,7 +261,7 @@
 
     <h3 class="sub">SIEM rollout</h3>
     <ol class="steps">
-      <li><div><b>Scope and design</b><p>We list your devices and log sources, size the server and agree how long logs are kept.</p></div><div class="track"><span style="grid-column:1 / 2">Week 1</span></div></li>
+      <li><div><b>Scope and design</b><p>We list your devices and log sources, size the server and agree how long alerts and raw logs are kept.</p></div><div class="track"><span style="grid-column:1 / 2">Week 1</span></div></li>
       <li><div><b>Deployment</b><p>We install Wazuh, roll out the agents and connect firewall and cloud logs.</p></div><div class="track"><span style="grid-column:1 / 3">Week 1–2</span></div></li>
       <li><div><b>Tuning</b><p>We adapt the rules to your environment and cut down false alarms.</p></div><div class="track"><span style="grid-column:3 / 5">The next 14 days</span></div></li>
       <li><div><b>Operation</b><p>You get the documentation and a 1-hour walkthrough. Then your team runs the system, or managed monitoring starts.</p></div><div class="track"><span style="grid-column:5 / 6">After that</span></div></li>
@@ -308,28 +327,31 @@
     </div>
     <div class="examples">
       <div><h3 class="sub">Example monthly monitoring costs</h3>
-      <p class="note">Illustrative examples, without the one-time deployment: €490 for up to 25 devices, €790 for <span class="nb">26–50.</span></p></div>
+      <p class="note">Monitoring is €7 per device, but at least €150 per month. The minimum applies up to 21 devices, because 21 × €7 = €147. From 22 devices you pay per device.</p>
+      <p class="note">The one-time deployment is not included: €490 for up to 25 devices, €790 for <span class="nb">26–50.</span></p></div>
       <table class="tbl big">
         <thead><tr><th scope="col">Devices</th><th scope="col">Calculation</th><th scope="col">Per month</th></tr></thead>
         <tbody><tr><th scope="row">10</th><td>10 × €7 = €70, so the minimum applies</td><td><b>€150</b></td></tr><tr><th scope="row">25</th><td>25 × €7</td><td><b>€175</b></td></tr><tr><th scope="row">40</th><td>40 × €7</td><td><b>€280</b></td></tr></tbody>
       </table>
     </div>
-    <h3 class="sub" id="terms">When the system works, and when the analyst does</h3>
+    <h3 class="sub" id="terms">What to expect from monitoring</h3>
     <div class="sla">
       <figure class="week">
         <div class="week-days" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
-        <div class="week-row"><b>Automated alerts</b><div class="bars"><span class="all">24 hours, all 7 days</span></div></div>
-        <div class="week-row"><b>Analyst</b><div class="bars"><span>on business days</span></div></div>
+        <div class="week-row"><b>Automated alerting</b><div class="bars"><span class="all">24 hours, all 7 days</span></div></div>
+        <div class="week-row"><b>Analyst review</b><div class="bars"><span>on business days</span></div></div>
         <figcaption>We have no analysts on duty at night, on weekends or on holidays. At those times only the automated alerts are working.</figcaption>
       </figure>
       <div class="sla-cols">
         <dl class="terms">
-          <div><dt>Automated alerts</dt><dd>24/7, by email, as soon as a rule for a serious event fires</dd></div>
+          <div><dt>Automated alerting</dt><dd>24/7, by email, as soon as a rule for a serious event fires</dd></div>
           <div><dt>Analyst review</dt><dd>on business days<span data-block hidden>, <span data-fill="support.reviewFrequency"></span></span></dd></div>
           <div data-block hidden><dt>Working hours</dt><dd data-fill="support.hours"></dd></div>
-          <div><dt>Escalation</dt><dd>we report real threats to you by email, at the latest by the end of the next business day</dd></div>
+          <div><dt>Incident escalation</dt><dd>by email, according to the agreed service level; as standard, at the latest by the end of the next business day</dd></div>
           <div data-block hidden><dt>Critical alerts</dt><dd data-fill="support.criticalResponse"></dd></div>
           <div data-block hidden><dt>Escalation contact</dt><dd data-fill="support.escalationContact"></dd></div>
+          <div><dt>Security report</dt><dd>every month, in plain language</dd></div>
+          <div><dt>Minimum contract</dt><dd>3 months, then you can cancel with 30 days' notice</dd></div>
         </dl>
         <div>
           <h4>Not included</h4>
@@ -346,6 +368,29 @@
   </div>
 </section>
 
+<section class="extras" id="more-services">
+  <div class="wrap">
+    <h2>Services that do not need a SIEM</h2>
+    <p class="lead">Request them on their own or together with Wazuh. You get a fixed quote after a consultation.</p>
+    <div class="cards">
+      <article class="card">
+        <span class="tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+        <h3>Security assessments</h3>
+        <p>Find out where you are exposed and what to fix first.</p>
+        <ul class="ticks"><li>Infrastructure security reviews</li><li>Firewall configuration assessments</li><li>Vulnerability assessments</li><li>Security hardening recommendations</li></ul>
+        <a class="more" href="assessments.html">How an assessment works<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </article>
+      <article class="card">
+        <span class="tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></span>
+        <h3>Network security</h3>
+        <p>Let through only the traffic you need, and close the rest.</p>
+        <ul class="ticks"><li>Fortinet firewall configuration</li><li>VPN and access security</li><li>Network segmentation</li><li>Firewall policy reviews</li></ul>
+        <a class="more" href="network-security.html">How network work is done<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="wash" id="report">
   <div class="wrap">
     <h2>A report your director will understand</h2>
@@ -359,7 +404,7 @@
       <div class="sheet-cols">
       <div>
       <h4>In short</h4>
-      <p>There were no successful break-ins. One serious attack attempt on the web server was recorded. There are two things for you to fix.</p>
+      <p>We did not detect any successful break-ins. One serious attack attempt on the web server was recorded. There are two things for you to fix.</p>
       <h4>What was detected</h4>
       <table class="tbl">
         <thead><tr><th scope="col">Date</th><th scope="col">Event</th><th scope="col">Rating</th></tr></thead>
@@ -469,8 +514,9 @@
       <details><summary>Can Wazuh stop ransomware?</summary><p>It cannot guarantee that, and neither can any other tool. Wazuh can warn you about suspicious behavior, such as many files changing in a short time or a file that VirusTotal has marked as malicious. You still need backups, updates and protection on the devices themselves.</p></details>
       <details><summary>Does a SIEM make us compliant with the law?</summary><p>Not automatically. A SIEM supports monitoring, evidence collection and audit preparation, while your obligations depend on how your organization is classified. <a href="#law">More about the law</a></p></details>
       <details><summary>Where does the SIEM run?</summary><p>On your infrastructure: an on-premises server or your own cloud account. We do not host customer SIEMs, so your logs stay with you. For managed monitoring we connect remotely over a secure connection that you control and can switch off at any time.</p></details>
-      <details><summary>What server do we need?</summary><p>For up to 25 devices: 4 vCPU, 8 GB of RAM and 50 GB of disk for 90 days of alerts. For 26–50 devices: 8 vCPU, 8 GB of RAM and 100 GB of disk. We work out the exact size with you.</p></details>
-      <details><summary>What does managed monitoring include?</summary><p>Wazuh sends automated alerts 24/7. An analyst reviews alerts on business days, filters noise, investigates, and escalates real threats to you by email, at the latest by the end of the next business day. We tune rules continuously and send a monthly report.</p></details>
+      <details><summary>What server do we need?</summary><p>As a guideline for Wazuh 4.14 and 90 days of alerts: 4 vCPU, 8 GB of RAM and 50 GB of disk for up to 25 devices, or 8 vCPU, 8 GB of RAM and 100 GB of disk for 26–50. Wazuh 5 needs more. The real size depends on the number of events and on how long you keep the data, so we work it out with you.</p></details>
+      <details><summary>How long are logs kept?</summary><p>Alerts and raw logs are kept separately. By default Wazuh keeps alerts, that is, events that triggered a rule. Raw logs of all events are kept only if archiving is turned on, which needs much more disk. Before the deployment we agree how long to keep each of them.</p></details>
+      <details><summary>What does managed monitoring include?</summary><p>Wazuh sends automated alerts 24/7. An analyst reviews alerts on business days, filters noise, investigates, and escalates real threats to you by email according to the agreed service level, as standard at the latest by the end of the next business day. We tune rules continuously and send a monthly report.</p></details>
       <details><summary>What is in the monthly report?</summary><p>What was detected, what we did about it, open vulnerabilities, and what you should fix, in plain language. <a href="#report">See an example</a></p></details>
       <details><summary>Do we keep the SIEM if we cancel?</summary><p>Yes. The Wazuh deployment is yours: it is installed in your environment with full documentation and handover. If you stop managed monitoring, the platform keeps working and your team keeps full access.</p></details>
       <details><summary>Do you also handle firewalls and Fortinet?</summary><p>Yes. We have hands-on experience with FortiGate: configuration, VPN, IPS profiles and segmentation. We connect firewall logs to Wazuh, so one system watches both your network and your computers. We do not claim official Fortinet partner status.</p></details>

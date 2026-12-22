@@ -73,7 +73,7 @@
         <a class="btn btn-line" href="sr.html#demo">Pogledajte Wazuh demo</a>
       </div>
     </div>
-    <canvas class="model" data-3d="watch" aria-hidden="true"></canvas>
+    <figure class="sample"><figcaption>Primer jednog jutra<small>Izmišljeni podaci</small></figcaption><ul><li><b class="tag lo">Zatvoreno</b><div><p lang="en">Logon Failure - Unknown user or bad password</p><span>Zaposleni je pogrešno uneo lozinku</span></div></li><li><b class="tag mid">Provereno</b><div><p lang="en">Integrity checksum changed.</p><span>Planirana izmena, potvrdio administrator</span></div></li><li><b class="tag hi">Eskalirano</b><div><p lang="en">sshd: brute force trying to get access to the system.</p><span>Klijentu poslata poruka sa preporukom</span></div></li></ul></figure>
   </div>
 </section>
 
@@ -95,12 +95,12 @@
 
 <section>
   <div class="wrap">
-    <h2>Kada radi sistem, a kada analitičar</h2>
+    <h2>Šta da očekujete od praćenja</h2>
     <div class="sla">
       <figure class="week">
         <div class="week-days" aria-hidden="true"><span>Pon</span><span>Uto</span><span>Sre</span><span>Čet</span><span>Pet</span><span>Sub</span><span>Ned</span></div>
         <div class="week-row"><b>Automatski alarmi</b><div class="bars"><span class="all">24 sata, svih 7 dana</span></div></div>
-        <div class="week-row"><b>Analitičar</b><div class="bars"><span>radnim danima</span></div></div>
+        <div class="week-row"><b>Pregled analitičara</b><div class="bars"><span>radnim danima</span></div></div>
         <figcaption>Nemamo dežurne analitičare noću, vikendom i praznikom. Tada rade samo automatski alarmi.</figcaption>
       </figure>
       <div class="sla-cols">
@@ -108,12 +108,14 @@
           <div><dt>Automatski alarmi</dt><dd>24/7, na email, čim se aktivira pravilo za ozbiljan događaj</dd></div>
           <div><dt>Pregled analitičara</dt><dd>radnim danima<span data-block hidden>, <span data-fill="support.reviewFrequency"></span></span></dd></div>
           <div data-block hidden><dt>Radno vreme</dt><dd data-fill="support.hours"></dd></div>
-          <div><dt>Eskalacija</dt><dd>stvarne pretnje javljamo vam na email, najkasnije do kraja sledećeg radnog dana</dd></div>
+          <div><dt>Eskalacija incidenata</dt><dd>na email, prema dogovorenom nivou usluge; standardno najkasnije do kraja sledećeg radnog dana</dd></div>
           <div data-block hidden><dt>Kritični alarmi</dt><dd data-fill="support.criticalResponse"></dd></div>
           <div data-block hidden><dt>Kontakt za eskalaciju</dt><dd data-fill="support.escalationContact"></dd></div>
+          <div><dt>Bezbednosni izveštaj</dt><dd>svakog meseca, jednostavnim jezikom</dd></div>
+          <div><dt>Minimalno trajanje</dt><dd>3 meseca, zatim otkaz uz 30 dana najave</dd></div>
         </dl>
         <div>
-          <h4>Nije uključeno</h4>
+          <h4 role="heading" aria-level="3">Nije uključeno</h4>
           <ul class="not">
             <li>analitičari na dežurstvu 24/7</li>
             <li>vođenje odgovora na incident i forenzika</li>
@@ -132,7 +134,7 @@
     <h2>Šta dobijate</h2>
     <div>
       <ul class="rules"><li>Automatske alarme na email, 24/7.</li><li>Poruku analitičara kada je pretnja stvarna.</li><li>Mesečni izveštaj jednostavnim jezikom.</li><li>Pun pristup platformi: Wazuh i logovi su na vašem serveru.</li></ul>
-      <dl class="terms boxed"><div><dt>Cena</dt><dd>€7 po uređaju mesečno, najmanje €150 mesečno, plus jednokratna implementacija od €490. <a href="sr.html#calc">Izračunajte cenu</a></dd></div></dl>
+      <dl class="terms boxed"><div><dt>Cena</dt><dd>€7 po uređaju mesečno, najmanje €150 mesečno (minimum važi do 21 uređaja), plus jednokratna implementacija od €490. <a href="sr.html#calc">Izračunajte cenu</a></dd></div></dl>
     </div>
   </div>
 </section>
