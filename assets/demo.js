@@ -15,12 +15,12 @@
   const T=sr?{
     idle:'Nema napada u toku.',run:'Napad je u toku…',
     brute:['Alarm je poslat na email. Adresa '+SRC_BRUTE+' nije blokirana jer je active response isključen.','Active response je blokirao adresu '+SRC_BRUTE+'. Alarm je poslat na email.'],
-    ransom:['Alarm je poslat na email. Fajl nije uklonjen jer je active response isključen.','Active response je uklonio fajl čim ga je VirusTotal prepoznao. Alarm je poslat na email.'],
+    ransom:['Alarm je poslat na email, a fajl nije uklonjen jer je active response isključen. Pravila prepoznaju sumnjivo ponašanje, ali ne garantuju da će svaki ransomware biti otkriven.','Active response je uklonio fajl koji je VirusTotal prepoznao kao zlonameran. Alarm je poslat na email. Potpuno nov fajl VirusTotal možda ne bi prepoznao.'],
     recon:['Alarm je poslat na email. Adresa '+SRC_SCAN+' nije blokirana jer je active response isključen.','Active response je blokirao adresu '+SRC_SCAN+'. Alarm je poslat na email.']
   }:{
     idle:'No attack in progress.',run:'Attack in progress…',
     brute:['An alert was sent by email. '+SRC_BRUTE+' was not blocked because active response is off.','Active response blocked '+SRC_BRUTE+'. An alert was sent by email.'],
-    ransom:['An alert was sent by email. The file was not removed because active response is off.','Active response removed the file as soon as VirusTotal recognized it. An alert was sent by email.'],
+    ransom:['An alert was sent by email, but the file was not removed because active response is off. The rules recognize suspicious behavior; they cannot guarantee that every ransomware is detected.','Active response removed a file that VirusTotal recognized as malicious. An alert was sent by email. VirusTotal might not recognize a brand new file.'],
     recon:['An alert was sent by email. '+SRC_SCAN+' was not blocked because active response is off.','Active response blocked '+SRC_SCAN+'. An alert was sent by email.']
   };
 
@@ -263,11 +263,11 @@
     },
     fim(){return head('File Integrity Monitoring','Latest changes to monitored files')+panel('Events',alertTable(alerts.filter(a=>a.fim),'fim'));},
     malware(){return head('Malware Detection','Alerts from VirusTotal, active response and custom ransomware rules')+panel('Events',alertTable(alerts.filter(a=>/virustotal|ransomware/.test(R[a.r].g))));},
-    pci(){return head('PCI DSS','Latest alerts mapped to PCI DSS requirements')+panel('Events',alertTable(alerts.filter(a=>R[a.r].pci),'pci'));},
-    gdpr(){return head('GDPR','Latest alerts mapped to GDPR articles')+panel('Events',alertTable(alerts.filter(a=>R[a.r].gd),'gdpr'));},
+    pci(){return head('PCI DSS','Latest alerts tagged with related PCI DSS requirements. Tags support an audit; they do not mean compliance')+panel('Events',alertTable(alerts.filter(a=>R[a.r].pci),'pci'));},
+    gdpr(){return head('GDPR','Latest alerts tagged with related GDPR articles. Tags support an audit; they do not mean compliance')+panel('Events',alertTable(alerts.filter(a=>R[a.r].gd),'gdpr'));},
     vuln(){
       const n=s=>VULNS.filter(v=>v[4]===s).length;
-      return head('Vulnerability Detection','Known vulnerabilities in installed software')
+      return head('Vulnerability Detection','Known vulnerabilities, matched from the software inventory and public vulnerability data')
         +stats([['Critical',n('Critical'),'bad'],['High',n('High')],['Medium',n('Medium')],['Low',n('Low')]])
         +panel('Inventory',table(['Vulnerability','Package','Version','Agent','Severity','CVSS'],VULNS.map(v=>"<tr><td class='wz-link'>"+v[0]+'</td><td>'+v[1]+'</td><td>'+v[2]+'</td><td>'+v[3]+'</td><td>'+v[4]+'</td><td>'+v[5].toFixed(1)+'</td></tr>').join('')));
     },
@@ -302,7 +302,7 @@
   /* ---------- window ---------- */
   const NAV=[['',[['home','Overview']]],['Endpoint security',[MODULES[0],MODULES[1],MODULES[2]]],['Threat intelligence',[MODULES[3],MODULES[4],MODULES[5]]],['Security operations',[MODULES[6],MODULES[7]]],['Agents management',[['agents','Summary']]],['Server management',[['rules','Rules'],['status','Status']]]];
   const NAMES=Object.fromEntries(NAV.flatMap(g=>g[1]));NAMES.agents='Endpoints';
-  app.innerHTML="<div class='wz-top'><button class='wz-burger' aria-expanded='false' aria-label='Menu'>☰</button><span class='wz-logo'>wazuh<i>.</i></span><span class='wz-crumb'></span><span class='wz-range'>Last 24 hours</span></div>"
+  app.innerHTML="<div class='wz-top'><button class='wz-burger' aria-expanded='false' aria-label='Menu'>☰</button><span class='wz-logo'>wazuh<i>.</i></span><span class='wz-crumb'></span><span class='wz-sim'>"+(sr?'Simulirani podaci':'Simulated data')+"</span><span class='wz-range'>Last 24 hours</span></div>"
     +"<div class='wz-body'><nav class='wz-nav' aria-label='Wazuh demo'>"+NAV.map(g=>(g[0]?'<p>'+g[0]+'</p>':'')+g[1].map(p=>"<button data-page='"+p[0]+"'>"+p[1]+'</button>').join('')).join('')+"</nav><div class='wz-main'></div></div>";
   const main=app.querySelector('.wz-main'),crumb=app.querySelector('.wz-crumb'),burger=app.querySelector('.wz-burger');
   const showNav=on=>{app.classList.toggle('nav-open',on);burger.setAttribute('aria-expanded',on);};

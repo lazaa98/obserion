@@ -3,27 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Obserion — Implementacija Wazuh SIEM-a i upravljano praćenje</title>
-<meta name="description" content="Implementacija Wazuh SIEM-a na vašoj infrastrukturi i upravljano praćenje za mala i srednja preduzeća: automatsko alarmiranje, pregled alarma radnim danima, mesečni bezbednosni izveštaj i ekspertiza za Fortinet firewall.">
+<title>Obserion — Sajber bezbednost za mala i srednja preduzeća</title>
+<meta name="description" content="Obserion malim i srednjim preduzećima u Srbiji i Evropi radi procenu bezbednosti, implementaciju Wazuh SIEM-a, zaštitu mreže i firewalla i upravljano praćenje: automatski alarmi 24/7 i pregled analitičara radnim danima.">
 <meta name="theme-color" content="#030915">
+<link rel="canonical" href="https://obserion-ten.vercel.app/sr.html">
+<link rel="alternate" hreflang="en" href="https://obserion-ten.vercel.app/">
+<link rel="alternate" hreflang="sr-Latn" href="https://obserion-ten.vercel.app/sr.html">
+<link rel="alternate" hreflang="x-default" href="https://obserion-ten.vercel.app/">
 <link rel="icon" type="image/png" href="assets/mark.png">
 <link rel="apple-touch-icon" href="assets/mark.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Obserion — Implementacija Wazuh SIEM-a i upravljano praćenje">
-<meta property="og:description" content="Wazuh SIEM na vašem serveru, od €490. Ako želite, i praćenje: automatski alarmi, pregled radnim danima i mesečni izveštaj.">
-<meta property="og:image" content="https://www.obserion.com/assets/og.png">
+<meta property="og:site_name" content="Obserion">
+<meta property="og:title" content="Obserion — Sajber bezbednost za mala i srednja preduzeća">
+<meta property="og:description" content="Obserion malim i srednjim preduzećima u Srbiji i Evropi radi procenu bezbednosti, implementaciju Wazuh SIEM-a, zaštitu mreže i firewalla i upravljano praćenje: automatski alarmi 24/7 i pregled analitičara radnim danima.">
+<meta property="og:url" content="https://obserion-ten.vercel.app/sr.html">
+<meta property="og:image" content="https://obserion-ten.vercel.app/assets/og.png">
 <meta property="og:locale" content="sr_Latn_RS">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"ProfessionalService",
-  "name":"Obserion",
-  "description":"Implementacija Wazuh SIEM-a na infrastrukturi klijenta i upravljano praćenje: automatsko alarmiranje, pregled alarma radnim danima, mesečni bezbednosni izveštaji i ekspertiza za Fortinet firewall.",
-  "email":"info@obserion.com",
-  "address":{"@type":"PostalAddress","addressLocality":"Beograd","addressCountry":"RS"},
-  "areaServed":"Srbija i Evropa",
-  "knowsAbout":["Wazuh SIEM","Detekcija pretnji","Upravljano praćenje","Fortinet","PCI DSS","GDPR"]
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Obserion",
+  "url": "https://obserion-ten.vercel.app/",
+  "image": "https://obserion-ten.vercel.app/assets/og.png",
+  "description": "Obserion malim i srednjim preduzećima u Srbiji i Evropi radi procenu bezbednosti, implementaciju Wazuh SIEM-a, zaštitu mreže i firewalla i upravljano praćenje: automatski alarmi 24/7 i pregled analitičara radnim danima.",
+  "email": "info@obserion.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Beograd",
+    "addressCountry": "RS"
+  },
+  "areaServed": [
+    "Srbija",
+    "Evropa"
+  ],
+  "knowsAbout": [
+    "Wazuh",
+    "SIEM",
+    "Elastic",
+    "Fortinet FortiGate",
+    "Suricata",
+    "MITRE ATT&CK"
+  ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,12 +61,12 @@
   <div class="wrap">
     <a class="brand" href="sr.html"><img src="assets/mark-clear.png" width="44" height="44" alt="">Obserion</a>
     <ul class="menu" id="menu">
+      <li><a href="#services">Usluge</a></li>
       <li><a href="#demo">Demo</a></li>
       <li><a href="#pricing">Cene</a></li>
-      <li><a href="#how">Kako radi</a></li>
-      <li><a href="#report">Izveštaj</a></li>
+      <li><a href="#about">O nama</a></li>
       <li><a href="#faq">Pitanja</a></li>
-      <li><a class="btn btn-main" href="#contact">Zatražite ponudu</a></li>
+      <li><a class="btn btn-main" href="#contact">Zakažite besplatnu konsultaciju</a></li>
     </ul>
     <div class="lang"><a href="index.html" lang="en" hreflang="en" aria-label="English">EN</a><span aria-current="true">SR</span></div>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Meni</button>
@@ -55,16 +77,17 @@
 <section class="hero dark">
   <div class="wrap">
     <div>
-      <h1>Wazuh SIEM na vašem serveru. Od&nbsp;€490.</h1>
-      <p class="lead">Postavljamo i podešavamo Wazuh na vašem serveru ili u vašem cloud nalogu. Ako želite, posle toga ga i pratimo umesto vas, od €150 mesečno.</p>
+      <h1>Vidljivost. <br>Kontrola. <br>Bezbednost.</h1>
+      <p class="lead strong">Znajte šta se dešava u vašoj infrastrukturi. Prepoznajte pretnje. Reagujte na vreme.</p>
+      <p class="lead">Obserion uvodi SIEM, pruža upravljano praćenje bezbednosti i štiti mreže malih i srednjih preduzeća u Srbiji i Evropi.</p>
       <div class="actions">
-        <a class="btn btn-main" href="#contact">Zatražite ponudu</a>
-        <a class="btn btn-line" href="#pricing">Pogledajte cene</a>
+        <a class="btn btn-main" href="#contact">Zakažite besplatnu konsultaciju</a>
+        <a class="btn btn-line" href="#demo">Pogledajte Wazuh demo</a>
       </div>
     </div>
     <canvas class="eye" id="eye" data-3d="eye" aria-hidden="true"></canvas>
     <dl class="facts">
-      <div><dt>Licenca</dt><dd>€0, open source</dd></div>
+      <div><dt>Implementacija SIEM-a</dt><dd>od €490</dd></div>
       <div><dt>Logovi</dt><dd>ostaju kod vas</dd></div>
       <div><dt>Alarmi</dt><dd>automatski, 24/7</dd></div>
       <div><dt>Pregled</dt><dd>analitičar, radnim danima</dd></div>
@@ -72,80 +95,127 @@
   </div>
 </section>
 
+<section class="services dark" id="services">
+  <div class="wrap">
+    <h2>Procena, zaštita, praćenje</h2>
+    <p class="lead">Počnite od onoga što vam je sada potrebno.</p>
+    <div class="pillars">
+      <article class="pillar">
+        <canvas data-3d="checklist" aria-hidden="true"></canvas>
+        <h3>Procena</h3>
+        <p>Gde ste izloženi i šta prvo treba popraviti.</p>
+        <ul>
+          <li>Procena sajber bezbednosti</li>
+          <li>Pregled infrastrukture</li>
+          <li>Procena ranjivosti</li>
+          <li>Pregled bezbednosnih podešavanja</li>
+        </ul>
+        <a class="more" href="assessments-sr.html">Kako izgleda procena</a>
+      </article>
+      <article class="pillar">
+        <canvas data-3d="bricks" aria-hidden="true"></canvas>
+        <h3>Zaštita</h3>
+        <p>Mreža i sistemi podešeni tako da je napad teže izvesti, a lakše primetiti.</p>
+        <ul>
+          <li>Implementacija Wazuh SIEM-a</li>
+          <li>Konfiguracija Fortinet firewalla</li>
+          <li>Bezbednost mreže, VPN i segmentacija</li>
+          <li>Hardening i zaštita krajnjih uređaja</li>
+        </ul>
+        <a class="more" href="network-security-sr.html">Mreža i firewall</a>
+        <a class="more" href="#how">Kako uvodimo SIEM</a>
+      </article>
+      <article class="pillar">
+        <canvas data-3d="watch" aria-hidden="true"></canvas>
+        <h3>Praćenje</h3>
+        <p>Alarmi stižu automatski, a analitičar radnim danima proverava šta je zaista važno.</p>
+        <ul>
+          <li>Upravljano praćenje bezbednosti</li>
+          <li>Detekcija pretnji i istraga alarma</li>
+          <li>Eskalacija na email</li>
+          <li>Mesečni izveštaj</li>
+        </ul>
+        <a class="more" href="monitoring-sr.html">Kako radi praćenje</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="demo dark" id="demo">
   <div class="wrap">
     <div class="demo-head">
       <h2>Isprobajte Wazuh</h2>
-      <p>Ovo je simulacija sa izmišljenim podacima. Pokrenite napad i pratite koje alarme Wazuh podiže. Interfejs je na engleskom, kao i u pravoj instalaciji. <a href="#contact">Zakažite prikaz žive instalacije</a></p>
+      <p><b>Ovo je simulacija sa izmišljenim podacima, ne sistem nekog klijenta.</b> Pokrenite primer i pratite koje alarme Wazuh podiže. Interfejs je na engleskom, kao i u pravoj instalaciji. Na konsultaciji možemo da vam pokažemo i živu instalaciju.</p>
     </div>
     <div class="demo-bar" role="group" aria-label="Simulacija napada">
       <button type="button" data-attack="brute">Pogađanje SSH lozinke</button>
-      <button type="button" data-attack="ransom">Ransomware</button>
+      <button type="button" data-attack="ransom">Mogući ransomware</button>
       <button type="button" data-attack="recon">Skeniranje web servera</button>
       <button type="button" id="demoReset">Vrati na početak</button>
       <label class="demo-ar"><input type="checkbox" id="demoAr">Active response (samo na vaš pisani zahtev)</label>
     </div>
     <p class="demo-status" id="demoStatus" role="status"></p>
-    <div class="wz" id="wzApp" lang="en"></div>
+    <div class="wz" id="wzApp" lang="en"><p class="wz-off" lang="sr-Latn">Za demo je potreban JavaScript. Bez njega možete da pogledate primere alarma ispod.</p></div>
   </div>
 </section>
 
-<section id="pricing">
+<section id="scope">
   <div class="wrap">
-    <h2>Cene</h2>
-    <p class="lead">Wazuh nema troškove licence. Plaćate postavljanje i, ako želite, praćenje.</p>
-    <div class="plans">
-      <article class="plan">
-        <h3>Implementacija SIEM-a</h3>
-        <p class="price">€490 <small>jednokratno</small></p>
-        <p class="price-sub">Do 25 uređaja. Za 26–50 uređaja: €790.</p>
-        <ul>
-          <li>Dizajn arhitekture i dimenzionisanje</li>
-          <li>Instalacija managera, indexera i dashboarda na vašem serveru ili cloudu</li>
-          <li>Uvođenje agenata, povezivanje firewalla i izvora logova</li>
-          <li>14 dana podešavanja pravila i smanjenja šuma</li>
-          <li>Dokumentacija za primopredaju i obuka od sat vremena</li>
-          <li>SIEM je vaš, bez mesečne naknade</li>
-        </ul>
-        <a class="btn btn-line" href="#contact" data-service="0">Zatražite implementaciju</a>
-      </article>
-      <article class="plan plan-top dark">
-        <div class="plan-head"><h3>Implementacija + upravljano praćenje</h3><p class="plan-tag">Najpopularnije</p></div>
-        <p class="price">€7 <small>po uređaju mesečno</small></p>
-        <p class="price-sub">Minimum €150 mesečno, plus jednokratna implementacija.</p>
-        <ul>
-          <li>Sve iz paketa Implementacija SIEM-a</li>
-          <li>Automatski kritični alarmi 24/7 na email</li>
-          <li>Pregled alarma od strane analitičara radnim danima</li>
-          <li>Kontinuirano podešavanje pravila i smanjenje šuma</li>
-          <li>Ažuriranja Wazuh-a i provere stanja sistema</li>
-          <li>Mesečni bezbednosni izveštaj jednostavnim jezikom</li>
-          <li>Udaljeni pristup preko konekcije koju vi kontrolišete</li>
-          <li>Minimum 3 meseca, zatim otkaz uz 30 dana najave</li>
-        </ul>
-        <a class="btn btn-main" href="#contact" data-service="1">Zatražite ponudu</a>
-      </article>
+    <h2>Šta Wazuh prati</h2>
+    <p class="lead">Uz svaku stavku je i primer alarma, onako kako ga Wazuh ispisuje.</p>
+    <ul class="scope">
+      <li><h3>Prijave i logovi</h3><p>Neuspešne prijave, pogađanje lozinki i nova administratorska prava.</p><div class="alert hi" lang="en"><b title="Nivo 12">12</b><span>Administrators Group Changed</span><small>60154</small></div></li>
+      <li><h3>Izmene fajlova</h3><p>Promene važnih fajlova, Windows registry-ja i konfiguracija (FIM).</p><div class="alert mid" lang="en"><b title="Nivo 7">7</b><span>Integrity checksum changed.</span><small>550</small></div></li>
+      <li><h3>Ranjivosti</h3><p>Poznate ranjivosti (CVE), na osnovu popisa instaliranog softvera i dostupnih baza ranjivosti. Propuste koji još nisu objavljeni ne može da otkrije.</p><div class="alert hi" lang="en"><b title="Nivo 13">13</b><span>CVE-2024-38063 affects Microsoft Windows Server 2022</span><small>23506</small></div></li>
+      <li><h3>Podešenost sistema</h3><p>Poređenje podešavanja servera i računara sa CIS preporukama (SCA).</p><div class="alert mid" lang="en"><b title="Nivo 7">7</b><span>CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0: Ensure 'Minimum password length' is set to '14 or more character(s)'.</span><small>19007</small></div></li>
+      <li><h3>MITRE ATT&amp;CK i standardi</h3><p>Mnoga pravila nose oznaku tehnike napada i zahteva iz standarda PCI DSS, GDPR i NIST&nbsp;800&#8209;53. Oznake pomažu u pripremi za reviziju, ali ne znače usklađenost.</p><div class="alert mid" lang="en"><b title="Nivo 10">10</b><span>sshd: brute force trying to get access to the system. Authentication failed.<br><em>T1110</em><em>PCI DSS 11.4</em><em>GDPR IV_35.7.d</em></span><small>5763</small></div></li>
+      <li><h3>Firewall i Fortinet</h3><p>Povezujemo firewall logove u Wazuh. Radimo i FortiGate konfiguraciju, VPN, segmentaciju i IPS profile.</p><div class="alert mid" lang="en"><b title="Nivo 7">7</b><span>Fortigate: Multiple firewall SSL VPN failed login events from same source.</span><small>81615</small></div></li>
+      <li><h3>Active response, opciono</h3><p>Automatsko blokiranje, na primer adrese sa koje neko pogađa lozinke. Uključujemo ga isključivo na vaš pisani zahtev.</p><div class="alert lo" lang="en"><b title="Nivo 3">3</b><span>Host Blocked by firewall-drop Active Response</span><small>651</small></div></li>
+    </ul>
+    <h3 class="sub">Kakav server vam je potreban</h3>
+    <div class="plates">
+      <div class="plate"><canvas data-3d="rack" data-units="2" aria-hidden="true"></canvas><h4>Do 25 uređaja</h4><dl><div><dd>4</dd><dt>vCPU</dt></div><div><dd>8</dd><dt>GB memorije</dt></div><div><dd>50</dd><dt>GB diska za 90 dana alarma</dt></div></dl></div>
+      <div class="plate"><canvas data-3d="rack" data-units="4" aria-hidden="true"></canvas><h4>26–50 uređaja</h4><dl><div><dd>8</dd><dt>vCPU</dt></div><div><dd>8</dd><dt>GB memorije</dt></div><div><dd>100</dd><dt>GB diska za 90 dana alarma</dt></div></dl></div>
     </div>
-    <div class="calc" id="calc">
-      <canvas data-3d="devices" aria-hidden="true"></canvas>
-      <div class="calc-side">
-      <div class="calc-in">
-        <h3>Koliko biste platili?</h3>
-        <label for="devices">Broj uređaja</label>
-        <output class="calc-n" id="calcN" for="devices">30</output>
-        <input type="range" id="devices" min="1" max="51" value="30">
+  </div>
+</section>
+
+<section class="deep dark" id="detection">
+  <div class="wrap">
+    <h2>Od zapisa u logu do odluke</h2>
+    <p class="lead">Alati sa kojima radimo i tri primera kako od zapisa u logu nastaje alarm.</p>
+    <ul class="stack">
+      <li><h3>Suricata</h3><p>Analizira mrežni saobraćaj i prijavljuje poznate sumnjive obrasce.</p></li>
+      <li><h3>Fortinet</h3><p>FortiGate firewall propušta ili blokira saobraćaj i šalje svoje logove.</p></li>
+      <li><h3>Wazuh</h3><p>Prikuplja događaje sa uređaja i iz mreže, poredi ih sa pravilima i podiže alarme.</p></li>
+      <li><h3>Elastic</h3><p>Pretraga, analiza i prikaz logova.</p></li>
+    </ul>
+    <div class="tabs" role="tablist" aria-label="Primeri detekcije">
+      <button type="button" role="tab" id="t-x-ssh" aria-controls="x-ssh" aria-selected="true">Pogađanje SSH lozinke</button>
+      <button type="button" role="tab" id="t-x-vpn" aria-controls="x-vpn" aria-selected="false" tabindex="-1">Prijave na firewall VPN</button>
+      <button type="button" role="tab" id="t-x-ids" aria-controls="x-ids" aria-selected="false" tabindex="-1">Skeniranje mreže</button>
+    </div>
+    <div class="traces">
+      <div class="trace" role="tabpanel" id="x-ssh" aria-labelledby="t-x-ssh">
+        <div class="stage"><h3>Zapis u logu</h3><pre lang="en" tabindex="0">sshd[2417]: <mark>Failed password</mark> for root from <mark>203.0.113.45</mark> port 51544 ssh2</pre></div>
+        <div class="stage"><h3>Wazuh pravilo</h3><div class="alert mid" lang="en"><b title="Nivo 10">10</b><span>sshd: brute force trying to get access to the system. Authentication failed.</span><small>5763</small></div><p>Podiže se kad pravilo 5760 zabeleži 8 neuspešnih prijava sa iste adrese u 120 sekundi.</p></div>
+        <div class="stage"><h3>MITRE ATT&amp;CK</h3><ul class="tech" lang="en"><li><b>T1110</b> Brute Force</li></ul><p>Taktika: Credential Access</p></div>
+        <div class="stage"><h3>Šta proverava analitičar</h3><p>Da li je posle neuspešnih pokušaja bilo i uspešne prijave (pravilo 5715) i da li SSH uopšte mora da bude dostupan sa interneta.</p></div>
       </div>
-      <dl class="calc-out" aria-live="polite">
-        <div><dt>Implementacija, jednokratno</dt><dd id="calcA">€790</dd></div>
-        <div><dt>Praćenje, mesečno</dt><dd id="calcB">€210</dd></div>
-      </dl>
-      <a class="btn btn-main" href="#contact" data-service="1" id="calcGo">Zatražite ponudu za ovaj broj</a>
+      <div class="trace" role="tabpanel" id="x-vpn" aria-labelledby="t-x-vpn" hidden>
+        <div class="stage"><h3>Zapis u logu</h3><pre lang="en" tabindex="0">type="event" subtype="vpn" action="<mark>ssl-login-fail</mark>" remip=<mark>198.51.100.20</mark> user="mpetrovic"</pre></div>
+        <div class="stage"><h3>Wazuh pravilo</h3><div class="alert mid" lang="en"><b title="Nivo 7">7</b><span>Fortigate: Multiple firewall SSL VPN failed login events from same source.</span><small>81615</small></div><p>Podiže se kad pravilo 81614 zabeleži 18 neuspešnih prijava sa iste adrese u 45 sekundi.</p></div>
+        <div class="stage"><h3>MITRE ATT&amp;CK</h3><ul class="tech" lang="en"><li><b>T1110</b> Brute Force</li><li><b>T1133</b> External Remote Services</li></ul><p>Taktike: Credential Access, Persistence, Initial Access</p></div>
+        <div class="stage"><h3>Šta proverava analitičar</h3><p>Da li je nalog stvaran i da li je zaključan, da li se ista adresa javlja i na drugim sistemima i da li VPN koristi drugi faktor prijave.</p></div>
+      </div>
+      <div class="trace" role="tabpanel" id="x-ids" aria-labelledby="t-x-ids" hidden>
+        <div class="stage"><h3>Zapis u logu</h3><pre lang="en" tabindex="0">{"event_type":"<mark>alert</mark>","src_ip":"<mark>198.51.100.20</mark>","dest_port":443,"alert":{"signature":"<mark>ET SCAN Nmap Scripting Engine User-Agent Detected</mark>"}}</pre></div>
+        <div class="stage"><h3>Wazuh pravilo</h3><div class="alert lo" lang="en"><b title="Nivo 3">3</b><span>Suricata: Alert - ET SCAN Nmap Scripting Engine User-Agent Detected</span><small>86601</small></div><p>Ugrađeno pravilo svakom Suricata alarmu daje isti, nizak nivo 3. Za potpise koji su vama važni piše se dodatno pravilo sa višim nivoom.</p></div>
+        <div class="stage"><h3>MITRE ATT&amp;CK</h3><ul class="tech" lang="en"><li><b>T1595</b> Active Scanning</li></ul><p>Taktika: Reconnaissance. Ugrađeno pravilo nema ovu oznaku; dodaje se u dodatnom pravilu.</p></div>
+        <div class="stage"><h3>Šta proverava analitičar</h3><p>Šta je skenirano, da li je neki servis odgovorio i da li je posle skeniranja usledio pokušaj prijave.</p></div>
       </div>
     </div>
-    <div class="note after-plans">
-      <p>Uređaj je svaki računar ili server sa Wazuh agentom, kao i svaki izvor logova, na primer firewall.</p>
-      <p>Za više od 50 uređaja, više lokacija ili Fortinet radove dajemo fiksnu ponudu posle kratkog uvodnog razgovora.</p>
-    </div>
+    <p class="note">Ovo su primeri, ne podaci klijenata. IP adrese su iz opsega rezervisanog za dokumentaciju. Brojevi i nivoi pravila su iz zvaničnog Wazuh skupa pravila 4.12.</p>
   </div>
 </section>
 
@@ -170,7 +240,7 @@
       <p class="wire-text" id="wireText" role="status" data-on="Uključena: analitičar pregleda alarme i podešava pravila." data-off="Isključena: mi nemamo pristup. Wazuh nastavlja da radi i šalje automatske alarme, a logovi ostaju kod vas.">Uključena: analitičar pregleda alarme i podešava pravila.</p>
     </div>
 
-    <h3 class="sub">Tok uvođenja</h3>
+    <h3 class="sub">Tok uvođenja SIEM-a</h3>
     <ol class="steps">
       <li><div><b>Analiza i dizajn</b><p>Popisujemo uređaje i izvore logova, određujemo veličinu servera i koliko dugo se logovi čuvaju.</p></div><div class="track"><span style="grid-column:1 / 2">Nedelja 1</span></div></li>
       <li><div><b>Postavljanje</b><p>Instaliramo Wazuh, raspoređujemo agente i povezujemo firewall i cloud logove.</p></div><div class="track"><span style="grid-column:1 / 3">Nedelja 1–2</span></div></li>
@@ -180,24 +250,99 @@
   </div>
 </section>
 
-<section id="scope">
+<section id="pricing">
   <div class="wrap">
-    <h2>Šta Wazuh prati</h2>
-    <p class="lead">Uz svaku stavku je i primer alarma, onako kako ga Wazuh ispisuje.</p>
-    <ul class="scope">
-      <li><h3>Prijave i logovi</h3><p>Neuspešne prijave, pogađanje lozinki, nova administratorska prava i kretanje napadača kroz mrežu.</p><div class="alert hi" lang="en"><b title="Nivo 12">12</b><span>Administrators Group Changed</span><small>60154</small></div></li>
-      <li><h3>Izmene fajlova</h3><p>Promene važnih fajlova, Windows registry-ja i konfiguracija (FIM).</p><div class="alert mid" lang="en"><b title="Nivo 7">7</b><span>Integrity checksum changed.</span><small>550</small></div></li>
-      <li><h3>Ranjivosti</h3><p>Poznati CVE propusti u softveru instaliranom na svakom uređaju sa agentom.</p><div class="alert hi" lang="en"><b title="Nivo 13">13</b><span>CVE-2024-38063 affects Microsoft Windows Server 2022</span><small>23506</small></div></li>
-      <li><h3>Podešenost sistema</h3><p>Poređenje podešavanja servera i računara sa CIS preporukama (SCA).</p><div class="alert mid" lang="en"><b title="Nivo 7">7</b><span>CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0: Ensure 'Minimum password length' is set to '14 or more character(s)'.</span><small>19007</small></div></li>
-      <li><h3>MITRE ATT&amp;CK i usklađenost</h3><p>Alarmi su označeni prema tehnikama napada i zahtevima standarda PCI DSS, GDPR i NIST&nbsp;800&#8209;53.</p><div class="alert mid" lang="en"><b title="Nivo 10">10</b><span>sshd: brute force trying to get access to the system. Authentication failed.<br><em>T1110</em><em>PCI DSS 11.4</em><em>GDPR IV_35.7.d</em></span><small>5763</small></div></li>
-      <li><h3>Firewall i Fortinet</h3><p>Povezujemo firewall logove u Wazuh. Radimo i FortiGate konfiguraciju, VPN, segmentaciju i IPS profile.</p><div class="alert mid" lang="en"><b title="Nivo 7">7</b><span>Fortigate: Multiple firewall SSL VPN failed login events from same source.</span><small>81615</small></div></li>
-      <li><h3>Active response, opciono</h3><p>Automatsko blokiranje, na primer adrese sa koje neko pogađa lozinke. Uključujemo ga isključivo na vaš pisani zahtev.</p><div class="alert lo" lang="en"><b title="Nivo 3">3</b><span>Host Blocked by firewall-drop Active Response</span><small>651</small></div></li>
-    </ul>
-    <h3 class="sub">Kakav server vam je potreban</h3>
-    <div class="plates">
-      <div class="plate"><canvas data-3d="rack" data-units="2" aria-hidden="true"></canvas><h4>Do 25 uređaja</h4><dl><div><dd>4</dd><dt>vCPU</dt></div><div><dd>8</dd><dt>GB memorije</dt></div><div><dd>50</dd><dt>GB diska za 90 dana alarma</dt></div></dl></div>
-      <div class="plate"><canvas data-3d="rack" data-units="4" aria-hidden="true"></canvas><h4>26–50 uređaja</h4><dl><div><dd>8</dd><dt>vCPU</dt></div><div><dd>8</dd><dt>GB memorije</dt></div><div><dd>100</dd><dt>GB diska za 90 dana alarma</dt></div></dl></div>
+    <h2>Cene</h2>
+    <p class="lead">Wazuh nema troškove licence. Plaćate postavljanje i, ako želite, praćenje.</p>
+    <div class="plans">
+      <article class="plan">
+        <h3>Implementacija SIEM-a</h3>
+        <p class="price">€490 <small>jednokratno</small></p>
+        <p class="price-sub">Do 25 uređaja. Za 26–50 uređaja: €790.</p>
+        <ul>
+          <li>Dizajn arhitekture i dimenzionisanje</li>
+          <li>Instalacija managera, indexera i dashboarda na vašem serveru ili cloudu</li>
+          <li>Uvođenje agenata, povezivanje firewalla i izvora logova</li>
+          <li>14 dana podešavanja pravila i smanjenja šuma</li>
+          <li>Dokumentacija za primopredaju i obuka od sat vremena</li>
+          <li>SIEM je vaš, bez mesečne naknade</li>
+        </ul>
+        <a class="btn btn-line" href="#contact" data-service="siem">Zakažite besplatnu konsultaciju</a>
+      </article>
+      <article class="plan plan-top dark">
+        <div class="plan-head"><h3>Implementacija + upravljano praćenje</h3><p class="plan-tag">Najpopularnije</p></div>
+        <p class="price">€7 <small>po uređaju mesečno</small></p>
+        <p class="price-sub">Minimum €150 mesečno, plus jednokratna implementacija.</p>
+        <ul>
+          <li>Sve iz paketa Implementacija SIEM-a</li>
+          <li>Automatski kritični alarmi 24/7 na email</li>
+          <li>Pregled alarma od strane analitičara radnim danima</li>
+          <li>Kontinuirano podešavanje pravila i smanjenje šuma</li>
+          <li>Ažuriranja Wazuh-a i provere stanja sistema</li>
+          <li>Mesečni bezbednosni izveštaj jednostavnim jezikom</li>
+          <li>Udaljeni pristup preko konekcije koju vi kontrolišete</li>
+          <li>Minimum 3 meseca, zatim otkaz uz 30 dana najave</li>
+        </ul>
+        <a class="btn btn-main" href="#contact" data-service="monitoring">Zakažite besplatnu konsultaciju</a>
+      </article>
     </div>
+    <div class="calc" id="calc">
+      <canvas data-3d="devices" aria-hidden="true"></canvas>
+      <div class="calc-side">
+      <div class="calc-in">
+        <h3>Koliko biste platili?</h3>
+        <label for="devices">Broj uređaja</label>
+        <output class="calc-n" id="calcN" for="devices">30</output>
+        <input type="range" id="devices" min="1" max="51" value="30">
+      </div>
+      <dl class="calc-out" aria-live="polite">
+        <div><dt>Implementacija, jednokratno</dt><dd id="calcA">€790</dd></div>
+        <div><dt>Praćenje, mesečno</dt><dd id="calcB">€210</dd></div>
+      </dl>
+      <a class="btn btn-main" href="#contact" data-service="monitoring" id="calcGo">Zakažite besplatnu konsultaciju</a>
+      </div>
+    </div>
+    <div class="note after-plans">
+      <p>Uređaj je svaki računar ili server sa Wazuh agentom, kao i svaki izvor logova, na primer firewall.</p>
+      <p>Za više od 50 uređaja, više lokacija ili Fortinet radove dajemo fiksnu ponudu posle konsultacije.</p>
+    </div>
+    <div class="examples">
+      <div><h3 class="sub">Primeri mesečne cene praćenja</h3>
+      <p class="note">Informativni primeri, bez jednokratne implementacije: €490 do 25 uređaja, €790 za <span class="nb">26–50.</span></p></div>
+      <table class="tbl big">
+        <thead><tr><th scope="col">Uređaja</th><th scope="col">Računica</th><th scope="col">Mesečno</th></tr></thead>
+        <tbody><tr><th scope="row">10</th><td>10 × €7 = €70, pa važi minimum</td><td><b>€150</b></td></tr><tr><th scope="row">25</th><td>25 × €7</td><td><b>€175</b></td></tr><tr><th scope="row">40</th><td>40 × €7</td><td><b>€280</b></td></tr></tbody>
+      </table>
+    </div>
+    <h3 class="sub" id="terms">Kada radi sistem, a kada analitičar</h3>
+    <div class="sla">
+      <figure class="week">
+        <div class="week-days" aria-hidden="true"><span>Pon</span><span>Uto</span><span>Sre</span><span>Čet</span><span>Pet</span><span>Sub</span><span>Ned</span></div>
+        <div class="week-row"><b>Automatski alarmi</b><div class="bars"><span class="all">24 sata, svih 7 dana</span></div></div>
+        <div class="week-row"><b>Analitičar</b><div class="bars"><span>radnim danima</span></div></div>
+        <figcaption>Nemamo dežurne analitičare noću, vikendom i praznikom. Tada rade samo automatski alarmi.</figcaption>
+      </figure>
+      <div class="sla-cols">
+        <dl class="terms">
+          <div><dt>Automatski alarmi</dt><dd>24/7, na email, čim se aktivira pravilo za ozbiljan događaj</dd></div>
+          <div><dt>Pregled analitičara</dt><dd>radnim danima<span data-block hidden>, <span data-fill="support.reviewFrequency"></span></span></dd></div>
+          <div data-block hidden><dt>Radno vreme</dt><dd data-fill="support.hours"></dd></div>
+          <div><dt>Eskalacija</dt><dd>stvarne pretnje javljamo vam na email, najkasnije do kraja sledećeg radnog dana</dd></div>
+          <div data-block hidden><dt>Kritični alarmi</dt><dd data-fill="support.criticalResponse"></dd></div>
+          <div data-block hidden><dt>Kontakt za eskalaciju</dt><dd data-fill="support.escalationContact"></dd></div>
+        </dl>
+        <div>
+          <h4>Nije uključeno</h4>
+          <ul class="not">
+            <li>analitičari na dežurstvu 24/7</li>
+            <li>vođenje odgovora na incident i forenzika</li>
+            <li>server ili cloud na kome Wazuh radi</li>
+            <li>pravni saveti i potvrda usklađenosti</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="note under">Sve što praćenje obuhvata i kako teče saradnja: <a href="monitoring-sr.html">Upravljano praćenje bezbednosti</a></p>
   </div>
 </section>
 
@@ -243,46 +388,94 @@
   </div>
 </section>
 
-<section id="law">
-  <div class="wrap two">
-    <p class="figure"><span class="dial"><canvas data-3d="clock" aria-hidden="true"></canvas><b>24<span> h</span></b></span>Rok u kome operator na koga se zakon odnosi prijavljuje incident, od trenutka saznanja</p>
-    <div>
-      <h2>Zakon o informacionoj bezbednosti</h2>
-      <p class="lead">Zakon o informacionoj bezbednosti („Službeni glasnik RS“, br. 91/2025) među merama zaštite navodi praćenje IKT sistema i čuvanje podataka o bezbednosnim događajima, a od operatora zahteva da incidente prijave u roku od 24 sata od saznanja. Implementiran i podešen SIEM daje vam i logove i alarme potrebne za oboje. Da li se zakon odnosi na vas zavisi od vašeg sektora i veličine. Ne pružamo pravne savete.</p>
+<section id="about">
+  <div class="wrap">
+    <h2>Sajber bezbednost koju vode inženjeri.</h2>
+    <p class="lead">Sisteme koje predlažemo sami postavljamo, podešavamo i održavamo.</p>
+    <div class="founder dark" data-block hidden>
+      <div>
+        <h3 data-fill="founder.name"></h3>
+        <p class="role" data-fill="founder.role"></p>
+        <p data-fill="founder.intro"></p>
+      </div>
+      <div>
+        <div data-block hidden><h4>Iskustvo</h4><ul data-each="founder.experience"><li></li></ul></div>
+        <div data-block hidden><h4>Sertifikati</h4><ul data-each="founder.certifications"><li></li></ul></div>
+      </div>
+    </div>
+    <div class="two about-cols">
+      <div>
+        <h3>Oblasti rada</h3>
+        <dl class="skills">
+          <div><dt>SIEM</dt><dd>Wazuh: instalacija, agenti, izvori logova, podešavanje pravila i smanjenje šuma</dd></div>
+          <div><dt>Mreža</dt><dd>FortiGate: konfiguracija, VPN, segmentacija i IPS profili; Suricata za detekciju u mrežnom saobraćaju</dd></div>
+          <div><dt>Sistemi</dt><dd>Windows i Linux: podešavanja prema CIS preporukama, izmene fajlova i poznate ranjivosti</dd></div>
+        </dl>
+        <div data-block hidden><h3>O firmi</h3><p data-fill="company.background"></p></div>
+      </div>
+      <div>
+        <h3>Kako postupamo sa vašom infrastrukturom</h3>
+        <ul class="rules">
+          <li><b>Sistem je vaš.</b> SIEM i svi logovi su na vašem serveru ili u vašem cloud nalogu. Ostaju vam i ako prekinete saradnju.</li>
+          <li><b>Vi kontrolišete naš pristup.</b> Povezujemo se preko konekcije koju možete da isključite u svakom trenutku.</li>
+          <li><b>Ništa ne blokiramo bez vašeg pisanog zahteva.</b> Automatske reakcije su isključene dok ih vi ne odobrite.</li>
+          <li><b>Sve je dokumentovano.</b> Uz implementaciju dobijate dokumentaciju i obuku, pa vaš tim može da preuzme sistem.</li>
+          <li><b>Kažemo i šta ne radimo.</b> Nemamo analitičare na dežurstvu 24/7 i nismo zvanični Fortinet partner.</li>
+        </ul>
+        <a class="btn btn-line" href="#contact" data-service="assessment">Zatražite procenu infrastrukture</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="testimonials">
+<section class="band" id="testimonials" data-block hidden>
   <div class="wrap">
-    <h2>Preporuke</h2>
-    <div class="quotes">
-      <blockquote>
-        <p>„Rad i saradnja sa Lazarom su pravo zadovoljstvo. Problemima pristupa sa punom posvećenošću. Izuzetno je vredan i usmeren na cilj.“</p>
-        <footer><b>Adrian Dunbar</b><br>Osnivač, Resolute SA Pirot</footer>
-      </blockquote>
-      <blockquote>
-        <p>„Lazar je izuzetno sposoban bezbednosni inženjer sa dubokim poznavanjem Fortinet tehnologija. Brzo razume složene probleme i za svaki nudi odgovarajuće rešenje.“</p>
-        <footer><b>Frank Raa</b><br>Osnivač, Netkey Security</footer>
-      </blockquote>
+    <div data-block hidden>
+      <h2>Preporuke</h2>
+      <div class="quotes" data-each="testimonials">
+        <blockquote><p data-item="quote"></p><footer><b data-item="name"></b><br><span data-item="role"></span></footer></blockquote>
+      </div>
+    </div>
+    <div data-block hidden>
+      <h3 class="sub">Rezultati kod klijenata</h3>
+      <dl class="results" data-each="results"><div><dd data-item="value"></dd><dt data-item="label"></dt></div></dl>
+    </div>
+    <div data-block hidden>
+      <h3 class="sub">Primeri iz prakse</h3>
+      <div class="quotes" data-each="caseStudies"><article class="case"><h4 data-item="title"></h4><p data-item="problem"></p><p data-item="work"></p><p data-item="outcome"></p></article></div>
+    </div>
+  </div>
+</section>
+
+<section class="wash" id="law">
+  <div class="wrap two">
+    <p class="figure"><span class="dial"><canvas data-3d="clock" aria-hidden="true"></canvas><b>24<span> h</span></b></span>Najduži rok u kome operator na koga se zakon odnosi prijavljuje incident sa mogućim značajnim uticajem, od trenutka saznanja (član 13)</p>
+    <div>
+      <h2>Zakon o informacionoj bezbednosti</h2>
+      <p class="lead">Obaveze zavise od toga kako je vaša organizacija razvrstana. Zakon („Službeni glasnik RS“, br. 91/2025) razlikuje operatore prioritetnih i važnih IKT sistema od posebnog značaja. Da li spadate među njih zavisi od delatnosti i od kriterijuma koje propisuje Vlada, uključujući veličinu firme.</p>
+      <p class="lead">Među merama zaštite koje zakon navodi za te operatore (član 10) su praćenje sistema radi otkrivanja ranjivosti i pretnji i čuvanje podataka o događajima važnim za bezbednost.</p>
+      <p class="lead">Wazuh i izveštaji iz SIEM-a mogu da pomognu u praćenju, prikupljanju dokaza i pripremi za reviziju. <b>Sami po sebi ne znače da je firma usklađena sa zakonom.</b> Ne pružamo pravne savete, pa svoje obaveze proverite sa pravnikom.</p>
     </div>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap two">
-    <h2>Pitanja i odgovori</h2>
+    <div><h2>Pitanja i odgovori</h2><p class="lead">Nema vašeg pitanja? Postavite ga na konsultaciji.</p><a class="btn btn-main" href="#contact">Zakažite besplatnu konsultaciju</a></div>
     <div class="faq">
-      <details open><summary>Da li je ovo 24/7 SOC?</summary><p>Ne. Alarmiranje je automatsko 24/7, ali analitičar pregleda alarme radnim danima. Ako vam je potreban SOC sa dežurnim analitičarima 24/7, reći ćemo vam to otvoreno na uvodnom razgovoru.</p></details>
-      <details><summary>Šta je Wazuh i zašto baš on?</summary><p>Wazuh je široko korišćena open-source SIEM i XDR platforma. Analizira logove, otkriva pretnje i ranjivosti, prati izmene fajlova i pomaže oko usklađenosti. Nema troškove licence, pa plaćate samo znanje i rad.</p></details>
+      <details open><summary>Da li je ovo 24/7 SOC?</summary><p>Ne. Alarmiranje je automatsko 24/7, ali analitičar pregleda alarme radnim danima. Ako vam je potreban SOC sa dežurnim analitičarima 24/7, reći ćemo vam to otvoreno na konsultaciji.</p></details>
+      <details><summary>Šta je Wazuh i zašto baš on?</summary><p>Wazuh je široko korišćena open-source SIEM i XDR platforma. Analizira logove, upozorava na sumnjive događaje i poznate ranjivosti, prati izmene fajlova i prikuplja podatke korisne za reviziju. Nema troškove licence, pa plaćate samo znanje i rad.</p></details>
+      <details><summary>Da li radite i ako nam ne treba Wazuh?</summary><p>Da. Procenu bezbednosti i radove na mreži i firewallu možete da zatražite zasebno, bez SIEM-a.</p></details>
+      <details><summary>Da li Wazuh može da zaustavi ransomware?</summary><p>Ne može to da garantuje, kao ni bilo koji drugi alat. Wazuh može da upozori na sumnjivo ponašanje, na primer na naglu izmenu velikog broja fajlova ili na fajl koji je VirusTotal označio kao zlonameran. Rezervne kopije, ažuriranja i zaštita na uređajima i dalje su neophodni.</p></details>
+      <details><summary>Da li smo uz SIEM usklađeni sa zakonom?</summary><p>Ne automatski. SIEM pomaže u praćenju, prikupljanju dokaza i pripremi za reviziju, a obaveze zavise od toga kako je vaša organizacija razvrstana. <a href="#law">Više o zakonu</a></p></details>
       <details><summary>Gde radi SIEM?</summary><p>Na vašoj infrastrukturi: na serveru u vašim prostorijama ili u vašem cloud nalogu. Ne hostujemo SIEM-ove klijenata, pa vaši logovi ostaju kod vas. Za upravljano praćenje povezujemo se udaljeno, preko bezbedne konekcije koju vi kontrolišete i možete da je isključite u svakom trenutku.</p></details>
-      <details><summary>Kakav server nam je potreban?</summary><p>Za do 25 uređaja: 4 vCPU, 8 GB RAM-a i 50 GB diska za 90 dana alarma. Za 26–50 uređaja: 8 vCPU, 8 GB RAM-a i 100 GB diska. Dimenzionišemo ga zajedno sa vama na uvodnom razgovoru.</p></details>
+      <details><summary>Kakav server nam je potreban?</summary><p>Za do 25 uređaja: 4 vCPU, 8 GB RAM-a i 50 GB diska za 90 dana alarma. Za 26–50 uređaja: 8 vCPU, 8 GB RAM-a i 100 GB diska. Tačnu veličinu određujemo zajedno sa vama.</p></details>
       <details><summary>Šta obuhvata upravljano praćenje?</summary><p>Wazuh šalje automatske alarme 24/7. Analitičar radnim danima pregleda alarme, filtrira šum, istražuje i stvarne pretnje eskalira vama na email, najkasnije do kraja sledećeg radnog dana. Pravila kontinuirano podešavamo i šaljemo mesečni izveštaj.</p></details>
       <details><summary>Šta sadrži mesečni izveštaj?</summary><p>Šta je otkriveno, šta smo povodom toga uradili, otvorene ranjivosti i šta bi trebalo da popravite, jednostavnim jezikom. <a href="#report">Pogledajte primer</a></p></details>
       <details><summary>Da li SIEM ostaje nama ako otkažemo?</summary><p>Da. Wazuh instalacija je vaša: postavljena je u vašem okruženju, uz punu dokumentaciju i primopredaju. Ako prekinete upravljano praćenje, platforma nastavlja da radi, a vaš tim zadržava pun pristup.</p></details>
       <details><summary>Da li radite i firewall i Fortinet?</summary><p>Da. Imamo praktično iskustvo sa FortiGate uređajima: konfiguracija, VPN, IPS profili i segmentacija. Firewall logove povezujemo u Wazuh, pa jedan sistem prati i mrežu i računare. Ne predstavljamo se kao zvanični Fortinet partner.</p></details>
-      <details><summary>Kako se formiraju cene?</summary><p>Implementacija je jednokratna naknada prema broju uređaja: €490 do 25 uređaja, €790 za 26–50. Upravljano praćenje je €7 po uređaju mesečno, uz minimum od €150 mesečno. Traje najmanje 3 meseca, a zatim ga otkazujete uz 30 dana najave. Veća okruženja dobijaju fiksnu ponudu posle uvodnog razgovora.</p></details>
-      <details><summary>Kako da počnemo?</summary><p>Zakažite kratak uvodni razgovor. Mapiraćemo vaše izvore logova, dimenzionisati implementaciju i dati vam fiksnu ponudu. Wazuh obično radi u roku od dve nedelje, a zatim sledi 14 dana podešavanja.</p></details>
+      <details><summary>Kako se formiraju cene?</summary><p>Implementacija je jednokratna naknada prema broju uređaja: €490 do 25 uređaja, €790 za 26–50. Upravljano praćenje je €7 po uređaju mesečno, uz minimum od €150 mesečno. Traje najmanje 3 meseca, a zatim ga otkazujete uz 30 dana najave. Veća okruženja dobijaju fiksnu ponudu posle konsultacije.</p></details>
+      <details><summary>Kako da počnemo?</summary><p>Zakažite besplatnu konsultaciju. Popisaćemo vaše izvore logova, odrediti veličinu sistema i dati vam fiksnu ponudu. Wazuh obično radi u roku od dve nedelje, a zatim sledi 14 dana podešavanja.</p></details>
     </div>
   </div>
 </section>
@@ -290,27 +483,36 @@
 <section class="dark" id="contact">
   <div class="wrap two">
     <div>
-      <h2>Pogledajte Wazuh u akciji na živoj instalaciji</h2>
-      <p class="lead">Provešćemo vas kroz aktivnu, standardno podešenu Wazuh instalaciju, da pre odluke vidite pravi interfejs, alarme i izveštaje.</p>
-      <p class="lead">Ako želite odmah ponudu, dovoljan je kratak uvodni razgovor: mapiramo vaše izvore logova, dimenzionišemo implementaciju i dajemo vam fiksnu ponudu.</p>
-      <p class="contact-list"><a href="mailto:info@obserion.com">info@obserion.com</a><br>Beograd, Srbija</p>
+      <h2>Zakažite besplatnu konsultaciju</h2>
+      <p class="lead">Napišite nam ukratko šta imate i šta vas brine. Na razgovoru prolazimo kroz vašu infrastrukturu i kažemo vam šta bismo uradili i koliko to košta.</p>
+      <p class="lead">Ako želite, provešćemo vas i kroz živu, standardno podešenu Wazuh instalaciju.</p>
+      <dl class="contact-list">
+        <div><dt>Email</dt><dd><a data-mail href="mailto:info@obserion.com">info@obserion.com</a></dd></div>
+        <div><dt>Mesto</dt><dd data-fill="company.city">Beograd, Srbija</dd></div>
+        <div data-block hidden><dt>Adresa</dt><dd data-fill="company.address"></dd></div>
+        <div data-block hidden><dt>Radno vreme</dt><dd data-fill="support.hours"></dd></div>
+        <div data-block hidden><dt>Odgovaramo</dt><dd data-fill="support.replyTime"></dd></div>
+      </dl>
     </div>
-    <form class="form" id="contactForm">
+    <form class="form" id="contactForm" novalidate>
+      <div><label for="f-name">Ime i prezime</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="e-name"><p class="err" id="e-name" hidden></p></div>
+      <div><label for="f-email">Poslovni email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="e-email"><p class="err" id="e-email" hidden></p></div>
       <div class="pair">
-        <div><label for="f-first">Ime</label><input id="f-first" name="first" type="text" autocomplete="given-name" required></div>
-        <div><label for="f-last">Prezime</label><input id="f-last" name="last" type="text" autocomplete="family-name" required></div>
+        <div><label for="f-company">Kompanija <i>(opciono)</i></label><input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160"><p class="err" id="e-company" hidden></p></div>
+        <div><label for="f-devices">Broj uređaja <i>(opciono)</i></label><input id="f-devices" name="devices" type="text" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="Na primer 30"><p class="err" id="e-devices" hidden></p></div>
       </div>
-      <div><label for="f-email">Poslovni email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-      <div><label for="f-company">Kompanija <i>(opciono)</i></label><input id="f-company" name="company" type="text" autocomplete="organization"></div>
-      <div><label for="f-service">Usluga</label><select id="f-service" name="service"><option>Implementacija SIEM-a</option><option>Implementacija + upravljano praćenje</option><option>Firewall i Fortinet</option><option>Još nismo sigurni</option></select></div>
-      <div><label for="f-message">Poruka <i>(opciono)</i></label><textarea id="f-message" name="message" placeholder="Na primer: broj računara i servera, koji firewall koristite"></textarea></div>
-      <button class="btn btn-main" type="submit">Pripremite email</button>
-      <p class="note">Dugme otvara vaš email program sa pripremljenom porukom, koju zatim sami šaljete. Slanjem ste saglasni da vaše podatke koristimo kako bismo odgovorili na upit. Pogledajte <a href="privacy-sr.html">Politiku privatnosti</a>.</p>
-      <div class="ready" id="ready" role="status" hidden>
-        <p><b>Email program se nije otvorio?</b> Kopirajte poruku i pošaljite je na <a href="mailto:info@obserion.com">info@obserion.com</a>.</p>
-        <textarea id="readyText" readonly aria-label="Pripremljena poruka"></textarea>
-        <button class="btn btn-line" type="button" id="copyBtn">Kopirajte poruku</button>
+      <div><label for="f-service">Usluga koja vas zanima</label><select id="f-service" name="service"><option value="unsure">Još nismo sigurni</option><option value="assessment">Procena bezbednosti</option><option value="siem">Implementacija SIEM-a</option><option value="monitoring">Implementacija i upravljano praćenje</option><option value="network">Mreža i firewall</option></select><p class="err" id="e-service" hidden></p></div>
+      <div><label for="f-message">Poruka <i>(opciono)</i></label><textarea id="f-message" name="message" maxlength="4000" placeholder="Na primer: koje servere i firewall imate i šta vas brine"></textarea><p class="err" id="e-message" hidden></p></div>
+      <div class="trap" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn-main" type="submit">Pošaljite poruku</button>
+      <div class="result ok" id="sent" role="status" tabindex="-1" hidden><p><b>Poruka je poslata.</b> Odgovorićemo na email adresu koju ste ostavili.</p></div>
+      <div class="result bad" id="notSent" role="alert" tabindex="-1" hidden>
+        <p><b>Poruka nije poslata.</b> <span id="notSentWhy"></span></p>
+        <textarea id="readyText" readonly aria-label="Vaša poruka"></textarea>
+        <div class="pair"><a class="btn btn-main" id="mailLink" href="mailto:info@obserion.com">Otvorite email</a><button class="btn btn-line" type="button" id="copyBtn">Kopirajte poruku</button></div>
       </div>
+      <noscript><p class="note">Forma radi samo uz JavaScript. Pišite nam na info@obserion.com.</p></noscript>
+      <p class="note">Podatke koristimo samo da odgovorimo na upit. Pogledajte <a href="privacy-sr.html">Politiku privatnosti</a>.</p>
     </form>
   </div>
 </section>
@@ -318,17 +520,33 @@
 
 <footer class="foot dark">
   <div class="wrap">
-    <p>© 2026 Obserion, Beograd, Srbija. Wazuh, FortiGate i MITRE ATT&amp;CK su žigovi svojih vlasnika.</p>
+    <div class="foot-main">
+      <p><b>Obserion</b>, <span data-fill="company.city">Beograd, Srbija</span><br><a data-mail href="mailto:info@obserion.com">info@obserion.com</a></p>
+      <dl class="legal" data-block hidden>
+        <div data-block hidden><dt>Firma</dt><dd data-fill="company.legalName"></dd></div>
+        <div data-block hidden><dt>Adresa</dt><dd data-fill="company.address"></dd></div>
+        <div data-block hidden><dt>Matični broj</dt><dd data-fill="company.registrationNumber"></dd></div>
+        <div data-block hidden><dt>PIB</dt><dd data-fill="company.taxId"></dd></div>
+      </dl>
+    </div>
     <ul>
-      <li><a href="mailto:info@obserion.com">info@obserion.com</a></li>
+      <li><a href="assessments-sr.html">Procena sajber bezbednosti</a></li>
+      <li><a href="monitoring-sr.html">Upravljano praćenje bezbednosti</a></li>
+      <li><a href="network-security-sr.html">Bezbednost mreže i firewall</a></li>
+    </ul>
+    <ul>
+      <li><a href="#demo">Pogledajte Wazuh demo</a></li>
+      <li><a href="#pricing">Cene</a></li>
       <li><a href="privacy-sr.html">Politika privatnosti</a></li>
     </ul>
+    <p class="marks">© 2026 Obserion. Wazuh, Elastic, Fortinet, FortiGate, Suricata i MITRE ATT&amp;CK su žigovi svojih vlasnika.</p>
   </div>
 </footer>
 
+<script src="content.js"></script>
+<script src="assets/site.js"></script>
 <script src="assets/scene3d.js"></script>
 <script src="assets/eye.js"></script>
-<script src="assets/site.js"></script>
 <script src="assets/demo.js"></script>
 </body>
 </html>

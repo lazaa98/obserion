@@ -22,7 +22,9 @@
 .wz-logo{font-size:19px;font-weight:700;letter-spacing:-.02em}
 .wz-logo i{color:#3585f9;font-style:normal}
 .wz-crumb{background:#cfe0f3;color:#12355f;padding:4px 14px;font-size:14px;border-radius:999px}
-.wz-range{margin-left:auto;color:var(--w-soft)}
+.wz-sim{margin-left:auto;padding:4px 13px;border-radius:999px;background:#ffe08a;color:#3f2e00;font-size:13px;white-space:nowrap}
+.wz-range{color:var(--w-soft)}
+.wz-off{padding:28px 24px;font-size:15px}
 .wz-body{display:flex;position:relative}
 .wz-nav{flex:none;width:206px;background:#fff;border-right:1px solid var(--w-line);padding:10px 0 20px}
 .wz-nav p{padding:14px 16px 4px;color:var(--w-soft);font-size:12.5px}
@@ -30,7 +32,7 @@
 .wz .wz-nav button:hover{background:#f0f4fa}
 .wz .wz-nav button[aria-current]{background:#e3edf9;color:#0f4d9c;font-weight:600}
 .wz-main{flex:1;min-width:0;padding:14px;display:flex;flex-direction:column;gap:12px}
-.wz-h{color:var(--w-ink);font-size:18px;font-weight:600}
+.wz .wz-h{color:var(--w-ink);font-size:18px;font-weight:600}
 .wz-sub{color:var(--w-soft);margin-top:-10px}
 .wz-tabs{display:flex;gap:22px;background:#fff;border-radius:14px;padding:0 16px}
 .wz .wz-tabs button{padding:11px 2px;color:var(--w-soft);border-bottom:2px solid transparent;font-size:14.5px}

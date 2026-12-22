@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://obserion-ten.vercel.app/sitemap.xml

@@ -3,27 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Obserion — Wazuh SIEM Deployment &amp; Managed Monitoring</title>
-<meta name="description" content="Wazuh SIEM deployment on your own infrastructure and managed monitoring for small and mid-sized companies: automated alerting, business-day alert review, a monthly security report, and Fortinet firewall expertise.">
+<title>Obserion — Cybersecurity for small and mid-sized businesses</title>
+<meta name="description" content="Obserion provides security assessments, Wazuh SIEM deployment, network and firewall protection and managed monitoring for small and mid-sized businesses in Serbia and Europe: automated alerts 24/7, analyst review on business days.">
 <meta name="theme-color" content="#030915">
+<link rel="canonical" href="https://obserion-ten.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://obserion-ten.vercel.app/">
+<link rel="alternate" hreflang="sr-Latn" href="https://obserion-ten.vercel.app/sr.html">
+<link rel="alternate" hreflang="x-default" href="https://obserion-ten.vercel.app/">
 <link rel="icon" type="image/png" href="assets/mark.png">
 <link rel="apple-touch-icon" href="assets/mark.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Obserion — Wazuh SIEM Deployment &amp; Managed Monitoring">
-<meta property="og:description" content="Wazuh SIEM on your own server, from €490. Optional monitoring: automated alerts, business-day review and a monthly report.">
-<meta property="og:image" content="https://www.obserion.com/assets/og.png">
+<meta property="og:site_name" content="Obserion">
+<meta property="og:title" content="Obserion — Cybersecurity for small and mid-sized businesses">
+<meta property="og:description" content="Obserion provides security assessments, Wazuh SIEM deployment, network and firewall protection and managed monitoring for small and mid-sized businesses in Serbia and Europe: automated alerts 24/7, analyst review on business days.">
+<meta property="og:url" content="https://obserion-ten.vercel.app/">
+<meta property="og:image" content="https://obserion-ten.vercel.app/assets/og.png">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"ProfessionalService",
-  "name":"Obserion",
-  "description":"Wazuh SIEM deployment on the customer's own infrastructure and managed monitoring: automated alerting, business-day alert review, monthly security reports, and Fortinet firewall expertise.",
-  "email":"info@obserion.com",
-  "address":{"@type":"PostalAddress","addressLocality":"Belgrade","addressCountry":"RS"},
-  "areaServed":"Europe",
-  "knowsAbout":["Wazuh SIEM","Threat Detection","Managed Monitoring","Fortinet","PCI DSS","GDPR"]
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Obserion",
+  "url": "https://obserion-ten.vercel.app/",
+  "image": "https://obserion-ten.vercel.app/assets/og.png",
+  "description": "Obserion provides security assessments, Wazuh SIEM deployment, network and firewall protection and managed monitoring for small and mid-sized businesses in Serbia and Europe: automated alerts 24/7, analyst review on business days.",
+  "email": "info@obserion.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Belgrade",
+    "addressCountry": "RS"
+  },
+  "areaServed": [
+    "Serbia",
+    "Europe"
+  ],
+  "knowsAbout": [
+    "Wazuh",
+    "SIEM",
+    "Elastic",
+    "Fortinet FortiGate",
+    "Suricata",
+    "MITRE ATT&CK"
+  ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,12 +61,12 @@
   <div class="wrap">
     <a class="brand" href="index.html"><img src="assets/mark-clear.png" width="44" height="44" alt="">Obserion</a>
     <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
       <li><a href="#demo">Demo</a></li>
       <li><a href="#pricing">Pricing</a></li>
-      <li><a href="#how">How it works</a></li>
-      <li><a href="#report">Report</a></li>
+      <li><a href="#about">About</a></li>
       <li><a href="#faq">FAQ</a></li>
-      <li><a class="btn btn-main" href="#contact">Get a quote</a></li>
+      <li><a class="btn btn-main" href="#contact">Book a free consultation</a></li>
     </ul>
     <div class="lang"><span aria-current="true">EN</span><a href="sr.html" lang="sr-Latn" hreflang="sr-Latn" aria-label="Srpski">SR</a></div>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -55,16 +77,17 @@
 <section class="hero dark">
   <div class="wrap">
     <div>
-      <h1>Wazuh SIEM on your own server. From&nbsp;€490.</h1>
-      <p class="lead">We install and tune Wazuh on your server or in your cloud account. If you want, we then keep watching it for you, from €150 a month.</p>
+      <h1>Visibility. <br>Control. <br>Security.</h1>
+      <p class="lead strong">Know what is happening in your infrastructure. Recognize threats. Respond in time.</p>
+      <p class="lead">Obserion deploys SIEM, provides managed security monitoring and protects the networks of small and mid-sized businesses in Serbia and Europe.</p>
       <div class="actions">
-        <a class="btn btn-main" href="#contact">Get a quote</a>
-        <a class="btn btn-line" href="#pricing">See pricing</a>
+        <a class="btn btn-main" href="#contact">Book a free consultation</a>
+        <a class="btn btn-line" href="#demo">View the Wazuh demo</a>
       </div>
     </div>
     <canvas class="eye" id="eye" data-3d="eye" aria-hidden="true"></canvas>
     <dl class="facts">
-      <div><dt>License</dt><dd>€0, open source</dd></div>
+      <div><dt>SIEM deployment</dt><dd>from €490</dd></div>
       <div><dt>Logs</dt><dd>stay with you</dd></div>
       <div><dt>Alerts</dt><dd>automated, 24/7</dd></div>
       <div><dt>Review</dt><dd>analyst, on business days</dd></div>
@@ -72,80 +95,127 @@
   </div>
 </section>
 
+<section class="services dark" id="services">
+  <div class="wrap">
+    <h2>Assess, protect, monitor</h2>
+    <p class="lead">Start with what you need now.</p>
+    <div class="pillars">
+      <article class="pillar">
+        <canvas data-3d="checklist" aria-hidden="true"></canvas>
+        <h3>Assess</h3>
+        <p>Where you are exposed and what to fix first.</p>
+        <ul>
+          <li>Cybersecurity assessment</li>
+          <li>Infrastructure audit</li>
+          <li>Vulnerability assessment</li>
+          <li>Security configuration review</li>
+        </ul>
+        <a class="more" href="assessments.html">How an assessment works</a>
+      </article>
+      <article class="pillar">
+        <canvas data-3d="bricks" aria-hidden="true"></canvas>
+        <h3>Protect</h3>
+        <p>A network and systems set up so that an attack is harder to carry out and easier to notice.</p>
+        <ul>
+          <li>Wazuh SIEM implementation</li>
+          <li>Fortinet firewall configuration</li>
+          <li>Network security, VPN and segmentation</li>
+          <li>System hardening and endpoint security</li>
+        </ul>
+        <a class="more" href="network-security.html">Network and firewall</a>
+        <a class="more" href="#how">How we deploy the SIEM</a>
+      </article>
+      <article class="pillar">
+        <canvas data-3d="watch" aria-hidden="true"></canvas>
+        <h3>Monitor</h3>
+        <p>Alerts arrive automatically, and on business days an analyst checks what really matters.</p>
+        <ul>
+          <li>Managed security monitoring</li>
+          <li>Threat detection and alert investigation</li>
+          <li>Escalation by email</li>
+          <li>Monthly report</li>
+        </ul>
+        <a class="more" href="monitoring.html">How monitoring works</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="demo dark" id="demo">
   <div class="wrap">
     <div class="demo-head">
       <h2>Try Wazuh</h2>
-      <p>This is a simulation with made-up data. Launch an attack and watch which alerts Wazuh raises. <a href="#contact">Book a walkthrough of a live installation</a></p>
+      <p><b>This is a simulation with made-up data, not a customer's system.</b> Launch an example and watch which alerts Wazuh raises. In a consultation we can also show you a live installation.</p>
     </div>
     <div class="demo-bar" role="group" aria-label="Attack simulation">
       <button type="button" data-attack="brute">SSH password guessing</button>
-      <button type="button" data-attack="ransom">Ransomware</button>
+      <button type="button" data-attack="ransom">Possible ransomware</button>
       <button type="button" data-attack="recon">Web server scan</button>
       <button type="button" id="demoReset">Start over</button>
       <label class="demo-ar"><input type="checkbox" id="demoAr">Active response (only on your written request)</label>
     </div>
     <p class="demo-status" id="demoStatus" role="status"></p>
-    <div class="wz" id="wzApp"></div>
+    <div class="wz" id="wzApp"><p class="wz-off">The demo needs JavaScript. Without it, you can still see the example alerts below.</p></div>
   </div>
 </section>
 
-<section id="pricing">
+<section id="scope">
   <div class="wrap">
-    <h2>Pricing</h2>
-    <p class="lead">Wazuh has no license fee. You pay for the setup and, if you want it, the monitoring.</p>
-    <div class="plans">
-      <article class="plan">
-        <h3>SIEM Deployment</h3>
-        <p class="price">€490 <small>one-time</small></p>
-        <p class="price-sub">Up to 25 devices. For 26–50 devices: €790.</p>
-        <ul>
-          <li>Architecture design and sizing</li>
-          <li>Manager, indexer and dashboard setup on your server or cloud</li>
-          <li>Agent rollout, firewall and log source onboarding</li>
-          <li>14 days of rule and noise tuning</li>
-          <li>Handover documentation and a 1-hour walkthrough</li>
-          <li>The SIEM is yours, with no monthly fee</li>
-        </ul>
-        <a class="btn btn-line" href="#contact" data-service="0">Request deployment</a>
-      </article>
-      <article class="plan plan-top dark">
-        <div class="plan-head"><h3>Deployment + Managed Monitoring</h3><p class="plan-tag">Most popular</p></div>
-        <p class="price">€7 <small>per device / month</small></p>
-        <p class="price-sub">Minimum €150/month, plus the one-time deployment fee.</p>
-        <ul>
-          <li>Everything in SIEM Deployment</li>
-          <li>Automated critical alerts 24/7 by email</li>
-          <li>Analyst alert review on business days</li>
-          <li>Continuous rule and noise tuning</li>
-          <li>Wazuh updates and health checks</li>
-          <li>Monthly security report in plain language</li>
-          <li>Remote access over a connection you control</li>
-          <li>3-month minimum, then cancel with 30 days' notice</li>
-        </ul>
-        <a class="btn btn-main" href="#contact" data-service="1">Get a quote</a>
-      </article>
+    <h2>What Wazuh watches</h2>
+    <p class="lead">Each item comes with an example alert, worded the way Wazuh writes it.</p>
+    <ul class="scope">
+      <li><h3>Logins and logs</h3><p>Failed logins, password guessing and new admin rights.</p><div class="alert hi" lang="en"><b title="Level 12">12</b><span>Administrators Group Changed</span><small>60154</small></div></li>
+      <li><h3>File changes</h3><p>Changes to important files, the Windows registry and configurations (FIM).</p><div class="alert mid" lang="en"><b title="Level 7">7</b><span>Integrity checksum changed.</span><small>550</small></div></li>
+      <li><h3>Vulnerabilities</h3><p>Known vulnerabilities (CVE), based on the inventory of installed software and available vulnerability data. It cannot find flaws that are not public yet.</p><div class="alert hi" lang="en"><b title="Level 13">13</b><span>CVE-2024-38063 affects Microsoft Windows Server 2022</span><small>23506</small></div></li>
+      <li><h3>System configuration</h3><p>Server and computer settings compared with CIS recommendations (SCA).</p><div class="alert mid" lang="en"><b title="Level 7">7</b><span>CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0: Ensure 'Minimum password length' is set to '14 or more character(s)'.</span><small>19007</small></div></li>
+      <li><h3>MITRE ATT&amp;CK and standards</h3><p>Many rules carry the attack technique and related PCI DSS, GDPR and NIST&nbsp;800&#8209;53 requirements. The tags help you prepare for an audit; they do not mean compliance.</p><div class="alert mid" lang="en"><b title="Level 10">10</b><span>sshd: brute force trying to get access to the system. Authentication failed.<br><em>T1110</em><em>PCI DSS 11.4</em><em>GDPR IV_35.7.d</em></span><small>5763</small></div></li>
+      <li><h3>Firewall and Fortinet</h3><p>We connect firewall logs to Wazuh. We also handle FortiGate configuration, VPN, segmentation and IPS profiles.</p><div class="alert mid" lang="en"><b title="Level 7">7</b><span>Fortigate: Multiple firewall SSL VPN failed login events from same source.</span><small>81615</small></div></li>
+      <li><h3>Active response, optional</h3><p>Automatic blocking, for example of an address that is guessing passwords. Enabled only on your written request.</p><div class="alert lo" lang="en"><b title="Level 3">3</b><span>Host Blocked by firewall-drop Active Response</span><small>651</small></div></li>
+    </ul>
+    <h3 class="sub">The server you need</h3>
+    <div class="plates">
+      <div class="plate"><canvas data-3d="rack" data-units="2" aria-hidden="true"></canvas><h4>Up to 25 devices</h4><dl><div><dd>4</dd><dt>vCPU</dt></div><div><dd>8</dd><dt>GB of memory</dt></div><div><dd>50</dd><dt>GB of disk for 90 days of alerts</dt></div></dl></div>
+      <div class="plate"><canvas data-3d="rack" data-units="4" aria-hidden="true"></canvas><h4>26–50 devices</h4><dl><div><dd>8</dd><dt>vCPU</dt></div><div><dd>8</dd><dt>GB of memory</dt></div><div><dd>100</dd><dt>GB of disk for 90 days of alerts</dt></div></dl></div>
     </div>
-    <div class="calc" id="calc">
-      <canvas data-3d="devices" aria-hidden="true"></canvas>
-      <div class="calc-side">
-      <div class="calc-in">
-        <h3>What would you pay?</h3>
-        <label for="devices">Number of devices</label>
-        <output class="calc-n" id="calcN" for="devices">30</output>
-        <input type="range" id="devices" min="1" max="51" value="30">
+  </div>
+</section>
+
+<section class="deep dark" id="detection">
+  <div class="wrap">
+    <h2>From a log entry to a decision</h2>
+    <p class="lead">The tools we work with, and three examples of how a log entry becomes an alert.</p>
+    <ul class="stack">
+      <li><h3>Suricata</h3><p>Inspects network traffic and reports known suspicious patterns.</p></li>
+      <li><h3>Fortinet</h3><p>The FortiGate firewall allows or blocks traffic and sends its logs.</p></li>
+      <li><h3>Wazuh</h3><p>Collects events from devices and the network, compares them with rules and raises alerts.</p></li>
+      <li><h3>Elastic</h3><p>Search, analysis and visualization of logs.</p></li>
+    </ul>
+    <div class="tabs" role="tablist" aria-label="Detection examples">
+      <button type="button" role="tab" id="t-x-ssh" aria-controls="x-ssh" aria-selected="true">SSH password guessing</button>
+      <button type="button" role="tab" id="t-x-vpn" aria-controls="x-vpn" aria-selected="false" tabindex="-1">Firewall VPN logins</button>
+      <button type="button" role="tab" id="t-x-ids" aria-controls="x-ids" aria-selected="false" tabindex="-1">Network scan</button>
+    </div>
+    <div class="traces">
+      <div class="trace" role="tabpanel" id="x-ssh" aria-labelledby="t-x-ssh">
+        <div class="stage"><h3>Log entry</h3><pre lang="en" tabindex="0">sshd[2417]: <mark>Failed password</mark> for root from <mark>203.0.113.45</mark> port 51544 ssh2</pre></div>
+        <div class="stage"><h3>Wazuh rule</h3><div class="alert mid" lang="en"><b title="Level 10">10</b><span>sshd: brute force trying to get access to the system. Authentication failed.</span><small>5763</small></div><p>Fires when rule 5760 records 8 failed logins from the same address within 120 seconds.</p></div>
+        <div class="stage"><h3>MITRE ATT&amp;CK</h3><ul class="tech" lang="en"><li><b>T1110</b> Brute Force</li></ul><p>Tactic: Credential Access</p></div>
+        <div class="stage"><h3>What the analyst checks</h3><p>Whether a successful login followed the failed ones (rule 5715), and whether SSH has to be reachable from the internet at all.</p></div>
       </div>
-      <dl class="calc-out" aria-live="polite">
-        <div><dt>Deployment, one-time</dt><dd id="calcA">€790</dd></div>
-        <div><dt>Monitoring, per month</dt><dd id="calcB">€210</dd></div>
-      </dl>
-      <a class="btn btn-main" href="#contact" data-service="1" id="calcGo">Get a quote for this number</a>
+      <div class="trace" role="tabpanel" id="x-vpn" aria-labelledby="t-x-vpn" hidden>
+        <div class="stage"><h3>Log entry</h3><pre lang="en" tabindex="0">type="event" subtype="vpn" action="<mark>ssl-login-fail</mark>" remip=<mark>198.51.100.20</mark> user="mpetrovic"</pre></div>
+        <div class="stage"><h3>Wazuh rule</h3><div class="alert mid" lang="en"><b title="Level 7">7</b><span>Fortigate: Multiple firewall SSL VPN failed login events from same source.</span><small>81615</small></div><p>Fires when rule 81614 records 18 failed logins from the same address within 45 seconds.</p></div>
+        <div class="stage"><h3>MITRE ATT&amp;CK</h3><ul class="tech" lang="en"><li><b>T1110</b> Brute Force</li><li><b>T1133</b> External Remote Services</li></ul><p>Tactics: Credential Access, Persistence, Initial Access</p></div>
+        <div class="stage"><h3>What the analyst checks</h3><p>Whether the account is real and locked, whether the same address shows up on other systems, and whether the VPN uses a second login factor.</p></div>
+      </div>
+      <div class="trace" role="tabpanel" id="x-ids" aria-labelledby="t-x-ids" hidden>
+        <div class="stage"><h3>Log entry</h3><pre lang="en" tabindex="0">{"event_type":"<mark>alert</mark>","src_ip":"<mark>198.51.100.20</mark>","dest_port":443,"alert":{"signature":"<mark>ET SCAN Nmap Scripting Engine User-Agent Detected</mark>"}}</pre></div>
+        <div class="stage"><h3>Wazuh rule</h3><div class="alert lo" lang="en"><b title="Level 3">3</b><span>Suricata: Alert - ET SCAN Nmap Scripting Engine User-Agent Detected</span><small>86601</small></div><p>The built-in rule gives every Suricata alert the same low level 3. Signatures that matter to you need an additional rule with a higher level.</p></div>
+        <div class="stage"><h3>MITRE ATT&amp;CK</h3><ul class="tech" lang="en"><li><b>T1595</b> Active Scanning</li></ul><p>Tactic: Reconnaissance. The built-in rule does not carry this tag; the additional rule adds it.</p></div>
+        <div class="stage"><h3>What the analyst checks</h3><p>What was scanned, whether any service answered, and whether a login attempt followed the scan.</p></div>
       </div>
     </div>
-    <div class="note after-plans">
-      <p>A device is any computer or server with a Wazuh agent, or any log source such as a firewall.</p>
-      <p>For more than 50 devices, multiple sites, or Fortinet work, you get a fixed quote after a short scoping call.</p>
-    </div>
+    <p class="note">These are examples, not customer data. The IP addresses come from ranges reserved for documentation. Rule numbers and levels are from the official Wazuh 4.12 ruleset.</p>
   </div>
 </section>
 
@@ -170,7 +240,7 @@
       <p class="wire-text" id="wireText" role="status" data-on="On: an analyst reviews alerts and tunes the rules." data-off="Off: we have no access. Wazuh keeps running and sending automated alerts, and the logs stay with you.">On: an analyst reviews alerts and tunes the rules.</p>
     </div>
 
-    <h3 class="sub">Rollout</h3>
+    <h3 class="sub">SIEM rollout</h3>
     <ol class="steps">
       <li><div><b>Scope and design</b><p>We list your devices and log sources, size the server and agree how long logs are kept.</p></div><div class="track"><span style="grid-column:1 / 2">Week 1</span></div></li>
       <li><div><b>Deployment</b><p>We install Wazuh, roll out the agents and connect firewall and cloud logs.</p></div><div class="track"><span style="grid-column:1 / 3">Week 1–2</span></div></li>
@@ -180,24 +250,99 @@
   </div>
 </section>
 
-<section id="scope">
+<section id="pricing">
   <div class="wrap">
-    <h2>What Wazuh watches</h2>
-    <p class="lead">Each item comes with an example alert, worded the way Wazuh writes it.</p>
-    <ul class="scope">
-      <li><h3>Logins and logs</h3><p>Failed logins, password guessing, new admin rights and attackers moving through the network.</p><div class="alert hi" lang="en"><b title="Level 12">12</b><span>Administrators Group Changed</span><small>60154</small></div></li>
-      <li><h3>File changes</h3><p>Changes to important files, the Windows registry and configurations (FIM).</p><div class="alert mid" lang="en"><b title="Level 7">7</b><span>Integrity checksum changed.</span><small>550</small></div></li>
-      <li><h3>Vulnerabilities</h3><p>Known CVEs in the software installed on every device with an agent.</p><div class="alert hi" lang="en"><b title="Level 13">13</b><span>CVE-2024-38063 affects Microsoft Windows Server 2022</span><small>23506</small></div></li>
-      <li><h3>System configuration</h3><p>Server and computer settings compared with CIS recommendations (SCA).</p><div class="alert mid" lang="en"><b title="Level 7">7</b><span>CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0: Ensure 'Minimum password length' is set to '14 or more character(s)'.</span><small>19007</small></div></li>
-      <li><h3>MITRE ATT&amp;CK and compliance</h3><p>Alerts are tagged by attack technique and by PCI DSS, GDPR and NIST&nbsp;800&#8209;53 requirements.</p><div class="alert mid" lang="en"><b title="Level 10">10</b><span>sshd: brute force trying to get access to the system. Authentication failed.<br><em>T1110</em><em>PCI DSS 11.4</em><em>GDPR IV_35.7.d</em></span><small>5763</small></div></li>
-      <li><h3>Firewall and Fortinet</h3><p>We connect firewall logs to Wazuh. We also handle FortiGate configuration, VPN, segmentation and IPS profiles.</p><div class="alert mid" lang="en"><b title="Level 7">7</b><span>Fortigate: Multiple firewall SSL VPN failed login events from same source.</span><small>81615</small></div></li>
-      <li><h3>Active response, optional</h3><p>Automatic blocking, for example of an address that is guessing passwords. Enabled only on your written request.</p><div class="alert lo" lang="en"><b title="Level 3">3</b><span>Host Blocked by firewall-drop Active Response</span><small>651</small></div></li>
-    </ul>
-    <h3 class="sub">The server you need</h3>
-    <div class="plates">
-      <div class="plate"><canvas data-3d="rack" data-units="2" aria-hidden="true"></canvas><h4>Up to 25 devices</h4><dl><div><dd>4</dd><dt>vCPU</dt></div><div><dd>8</dd><dt>GB of memory</dt></div><div><dd>50</dd><dt>GB of disk for 90 days of alerts</dt></div></dl></div>
-      <div class="plate"><canvas data-3d="rack" data-units="4" aria-hidden="true"></canvas><h4>26–50 devices</h4><dl><div><dd>8</dd><dt>vCPU</dt></div><div><dd>8</dd><dt>GB of memory</dt></div><div><dd>100</dd><dt>GB of disk for 90 days of alerts</dt></div></dl></div>
+    <h2>Pricing</h2>
+    <p class="lead">Wazuh has no license fee. You pay for the setup and, if you want it, the monitoring.</p>
+    <div class="plans">
+      <article class="plan">
+        <h3>SIEM Deployment</h3>
+        <p class="price">€490 <small>one-time</small></p>
+        <p class="price-sub">Up to 25 devices. For 26–50 devices: €790.</p>
+        <ul>
+          <li>Architecture design and sizing</li>
+          <li>Manager, indexer and dashboard setup on your server or cloud</li>
+          <li>Agent rollout, firewall and log source onboarding</li>
+          <li>14 days of rule and noise tuning</li>
+          <li>Handover documentation and a 1-hour walkthrough</li>
+          <li>The SIEM is yours, with no monthly fee</li>
+        </ul>
+        <a class="btn btn-line" href="#contact" data-service="siem">Book a free consultation</a>
+      </article>
+      <article class="plan plan-top dark">
+        <div class="plan-head"><h3>Deployment + Managed Monitoring</h3><p class="plan-tag">Most popular</p></div>
+        <p class="price">€7 <small>per device / month</small></p>
+        <p class="price-sub">Minimum €150/month, plus the one-time deployment fee.</p>
+        <ul>
+          <li>Everything in SIEM Deployment</li>
+          <li>Automated critical alerts 24/7 by email</li>
+          <li>Analyst alert review on business days</li>
+          <li>Continuous rule and noise tuning</li>
+          <li>Wazuh updates and health checks</li>
+          <li>Monthly security report in plain language</li>
+          <li>Remote access over a connection you control</li>
+          <li>3-month minimum, then cancel with 30 days' notice</li>
+        </ul>
+        <a class="btn btn-main" href="#contact" data-service="monitoring">Book a free consultation</a>
+      </article>
     </div>
+    <div class="calc" id="calc">
+      <canvas data-3d="devices" aria-hidden="true"></canvas>
+      <div class="calc-side">
+      <div class="calc-in">
+        <h3>What would you pay?</h3>
+        <label for="devices">Number of devices</label>
+        <output class="calc-n" id="calcN" for="devices">30</output>
+        <input type="range" id="devices" min="1" max="51" value="30">
+      </div>
+      <dl class="calc-out" aria-live="polite">
+        <div><dt>Deployment, one-time</dt><dd id="calcA">€790</dd></div>
+        <div><dt>Monitoring, per month</dt><dd id="calcB">€210</dd></div>
+      </dl>
+      <a class="btn btn-main" href="#contact" data-service="monitoring" id="calcGo">Book a free consultation</a>
+      </div>
+    </div>
+    <div class="note after-plans">
+      <p>A device is any computer or server with a Wazuh agent, or any log source such as a firewall.</p>
+      <p>For more than 50 devices, multiple sites, or Fortinet work, you get a fixed quote after a consultation.</p>
+    </div>
+    <div class="examples">
+      <div><h3 class="sub">Example monthly monitoring costs</h3>
+      <p class="note">Illustrative examples, without the one-time deployment: €490 for up to 25 devices, €790 for <span class="nb">26–50.</span></p></div>
+      <table class="tbl big">
+        <thead><tr><th scope="col">Devices</th><th scope="col">Calculation</th><th scope="col">Per month</th></tr></thead>
+        <tbody><tr><th scope="row">10</th><td>10 × €7 = €70, so the minimum applies</td><td><b>€150</b></td></tr><tr><th scope="row">25</th><td>25 × €7</td><td><b>€175</b></td></tr><tr><th scope="row">40</th><td>40 × €7</td><td><b>€280</b></td></tr></tbody>
+      </table>
+    </div>
+    <h3 class="sub" id="terms">When the system works, and when the analyst does</h3>
+    <div class="sla">
+      <figure class="week">
+        <div class="week-days" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        <div class="week-row"><b>Automated alerts</b><div class="bars"><span class="all">24 hours, all 7 days</span></div></div>
+        <div class="week-row"><b>Analyst</b><div class="bars"><span>on business days</span></div></div>
+        <figcaption>We have no analysts on duty at night, on weekends or on holidays. At those times only the automated alerts are working.</figcaption>
+      </figure>
+      <div class="sla-cols">
+        <dl class="terms">
+          <div><dt>Automated alerts</dt><dd>24/7, by email, as soon as a rule for a serious event fires</dd></div>
+          <div><dt>Analyst review</dt><dd>on business days<span data-block hidden>, <span data-fill="support.reviewFrequency"></span></span></dd></div>
+          <div data-block hidden><dt>Working hours</dt><dd data-fill="support.hours"></dd></div>
+          <div><dt>Escalation</dt><dd>we report real threats to you by email, at the latest by the end of the next business day</dd></div>
+          <div data-block hidden><dt>Critical alerts</dt><dd data-fill="support.criticalResponse"></dd></div>
+          <div data-block hidden><dt>Escalation contact</dt><dd data-fill="support.escalationContact"></dd></div>
+        </dl>
+        <div>
+          <h4>Not included</h4>
+          <ul class="not">
+            <li>analysts on duty 24/7</li>
+            <li>running the incident response and forensics</li>
+            <li>the server or cloud that Wazuh runs on</li>
+            <li>legal advice and proof of compliance</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="note under">Everything monitoring includes and how the engagement runs: <a href="monitoring.html">Managed security monitoring</a></p>
   </div>
 </section>
 
@@ -243,46 +388,94 @@
   </div>
 </section>
 
-<section id="law">
-  <div class="wrap two">
-    <p class="figure"><span class="dial"><canvas data-3d="clock" aria-hidden="true"></canvas><b>24<span> h</span></b></span>The time an operator covered by the law has to report an incident after learning of it</p>
-    <div>
-      <h2>Serbia's Information Security Law</h2>
-      <p class="lead">Serbia's Law on Information Security (Official Gazette RS 91/2025) lists monitoring of ICT systems and retention of security event data among its protection measures, and requires operators to report incidents within 24 hours of becoming aware of them. A deployed and tuned SIEM gives you the logs and alerts to do both. Whether the law applies to you depends on your sector and size. We do not give legal advice.</p>
+<section id="about">
+  <div class="wrap">
+    <h2>Engineering-led cybersecurity.</h2>
+    <p class="lead">We install, tune and maintain the systems we recommend ourselves.</p>
+    <div class="founder dark" data-block hidden>
+      <div>
+        <h3 data-fill="founder.name"></h3>
+        <p class="role" data-fill="founder.role"></p>
+        <p data-fill="founder.intro"></p>
+      </div>
+      <div>
+        <div data-block hidden><h4>Experience</h4><ul data-each="founder.experience"><li></li></ul></div>
+        <div data-block hidden><h4>Certifications</h4><ul data-each="founder.certifications"><li></li></ul></div>
+      </div>
+    </div>
+    <div class="two about-cols">
+      <div>
+        <h3>What we work with</h3>
+        <dl class="skills">
+          <div><dt>SIEM</dt><dd>Wazuh: installation, agents, log sources, rule and noise tuning</dd></div>
+          <div><dt>Network</dt><dd>FortiGate: configuration, VPN, segmentation and IPS profiles; Suricata for detection in network traffic</dd></div>
+          <div><dt>Systems</dt><dd>Windows and Linux: settings against CIS recommendations, file changes and known vulnerabilities</dd></div>
+        </dl>
+        <div data-block hidden><h3>About the company</h3><p data-fill="company.background"></p></div>
+      </div>
+      <div>
+        <h3>How we treat your infrastructure</h3>
+        <ul class="rules">
+          <li><b>The system is yours.</b> The SIEM and all logs are on your server or in your cloud account. You keep them even if we stop working together.</li>
+          <li><b>You control our access.</b> We connect over a connection that you can switch off at any time.</li>
+          <li><b>We block nothing without your written request.</b> Automatic responses stay off until you approve them.</li>
+          <li><b>Everything is documented.</b> A deployment comes with documentation and a walkthrough, so your team can take over the system.</li>
+          <li><b>We also say what we do not do.</b> We have no analysts on duty 24/7 and we are not an official Fortinet partner.</li>
+        </ul>
+        <a class="btn btn-line" href="#contact" data-service="assessment">Request an infrastructure assessment</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="testimonials">
+<section class="band" id="testimonials" data-block hidden>
   <div class="wrap">
-    <h2>References</h2>
-    <div class="quotes">
-      <blockquote>
-        <p>“Managing and working with Lazar has been a pleasure. He gives it his all when dealing with problems. Very goal driven and hard working individual.”</p>
-        <footer><b>Adrian Dunbar</b><br>Founder, Resolute SA Pirot</footer>
-      </blockquote>
-      <blockquote>
-        <p>“Lazar is a highly capable Security Engineer with deep Fortinet expertise. He is quick to understand complex issues and offer a suitable solution for any problem.”</p>
-        <footer><b>Frank Raa</b><br>Founder, Netkey Security</footer>
-      </blockquote>
+    <div data-block hidden>
+      <h2>References</h2>
+      <div class="quotes" data-each="testimonials">
+        <blockquote><p data-item="quote"></p><footer><b data-item="name"></b><br><span data-item="role"></span></footer></blockquote>
+      </div>
+    </div>
+    <div data-block hidden>
+      <h3 class="sub">Customer results</h3>
+      <dl class="results" data-each="results"><div><dd data-item="value"></dd><dt data-item="label"></dt></div></dl>
+    </div>
+    <div data-block hidden>
+      <h3 class="sub">Case studies</h3>
+      <div class="quotes" data-each="caseStudies"><article class="case"><h4 data-item="title"></h4><p data-item="problem"></p><p data-item="work"></p><p data-item="outcome"></p></article></div>
+    </div>
+  </div>
+</section>
+
+<section class="wash" id="law">
+  <div class="wrap two">
+    <p class="figure"><span class="dial"><canvas data-3d="clock" aria-hidden="true"></canvas><b>24<span> h</span></b></span>The longest time an operator covered by the law has to report an incident with a possible significant impact, after learning of it (Article 13)</p>
+    <div>
+      <h2>Serbia's Information Security Law</h2>
+      <p class="lead">Obligations depend on how your organization is classified. The Law on Information Security (Official Gazette RS 91/2025) distinguishes operators of priority and of important ICT systems of special importance. Whether you are one of them depends on your activity and on criteria set by the Government, including company size.</p>
+      <p class="lead">The protection measures the law lists for these operators (Article 10) include monitoring systems to discover vulnerabilities and threats, and keeping data about events relevant to security.</p>
+      <p class="lead">Wazuh and SIEM reports can support monitoring, evidence collection and audit preparation. <b>On their own they do not make a company compliant.</b> We do not give legal advice, so check your obligations with a lawyer.</p>
     </div>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap two">
-    <h2>Questions and answers</h2>
+    <div><h2>Questions and answers</h2><p class="lead">Your question is not here? Ask it in a consultation.</p><a class="btn btn-main" href="#contact">Book a free consultation</a></div>
     <div class="faq">
-      <details open><summary>Is this a 24/7 SOC?</summary><p>No. Alerting is automated 24/7, but analyst review happens on business days. If you need a staffed 24/7 SOC, we will tell you so on the scoping call.</p></details>
-      <details><summary>What is Wazuh, and why do you use it?</summary><p>Wazuh is a widely used open-source SIEM and XDR platform. It analyzes logs, detects threats and vulnerabilities, tracks file changes and helps with compliance. It has no license cost, so you pay only for expertise and work.</p></details>
+      <details open><summary>Is this a 24/7 SOC?</summary><p>No. Alerting is automated 24/7, but analyst review happens on business days. If you need a staffed 24/7 SOC, we will tell you so in the consultation.</p></details>
+      <details><summary>What is Wazuh, and why do you use it?</summary><p>Wazuh is a widely used open-source SIEM and XDR platform. It analyzes logs, warns about suspicious events and known vulnerabilities, tracks file changes and collects data that is useful in an audit. It has no license cost, so you pay only for expertise and work.</p></details>
+      <details><summary>Can we work with you if we do not need Wazuh?</summary><p>Yes. You can request a security assessment or network and firewall work on its own, without a SIEM.</p></details>
+      <details><summary>Can Wazuh stop ransomware?</summary><p>It cannot guarantee that, and neither can any other tool. Wazuh can warn you about suspicious behavior, such as many files changing in a short time or a file that VirusTotal has marked as malicious. You still need backups, updates and protection on the devices themselves.</p></details>
+      <details><summary>Does a SIEM make us compliant with the law?</summary><p>Not automatically. A SIEM supports monitoring, evidence collection and audit preparation, while your obligations depend on how your organization is classified. <a href="#law">More about the law</a></p></details>
       <details><summary>Where does the SIEM run?</summary><p>On your infrastructure: an on-premises server or your own cloud account. We do not host customer SIEMs, so your logs stay with you. For managed monitoring we connect remotely over a secure connection that you control and can switch off at any time.</p></details>
-      <details><summary>What server do we need?</summary><p>For up to 25 devices: 4 vCPU, 8 GB of RAM and 50 GB of disk for 90 days of alerts. For 26–50 devices: 8 vCPU, 8 GB of RAM and 100 GB of disk. We size it with you on the scoping call.</p></details>
+      <details><summary>What server do we need?</summary><p>For up to 25 devices: 4 vCPU, 8 GB of RAM and 50 GB of disk for 90 days of alerts. For 26–50 devices: 8 vCPU, 8 GB of RAM and 100 GB of disk. We work out the exact size with you.</p></details>
       <details><summary>What does managed monitoring include?</summary><p>Wazuh sends automated alerts 24/7. An analyst reviews alerts on business days, filters noise, investigates, and escalates real threats to you by email, at the latest by the end of the next business day. We tune rules continuously and send a monthly report.</p></details>
       <details><summary>What is in the monthly report?</summary><p>What was detected, what we did about it, open vulnerabilities, and what you should fix, in plain language. <a href="#report">See an example</a></p></details>
       <details><summary>Do we keep the SIEM if we cancel?</summary><p>Yes. The Wazuh deployment is yours: it is installed in your environment with full documentation and handover. If you stop managed monitoring, the platform keeps working and your team keeps full access.</p></details>
       <details><summary>Do you also handle firewalls and Fortinet?</summary><p>Yes. We have hands-on experience with FortiGate: configuration, VPN, IPS profiles and segmentation. We connect firewall logs to Wazuh, so one system watches both your network and your computers. We do not claim official Fortinet partner status.</p></details>
-      <details><summary>How are prices calculated?</summary><p>Deployment is a one-time fee based on device count: €490 for up to 25 devices, €790 for 26–50. Managed monitoring is €7 per device per month with a €150 monthly minimum. The minimum term is 3 months, then you can cancel with 30 days' notice. Larger environments get a fixed quote after a scoping call.</p></details>
-      <details><summary>How can I get started?</summary><p>Book a short scoping call. We'll map your log sources, size the deployment, and give you a fixed quote. Wazuh is typically running within two weeks, followed by 14 days of tuning.</p></details>
+      <details><summary>How are prices calculated?</summary><p>Deployment is a one-time fee based on device count: €490 for up to 25 devices, €790 for 26–50. Managed monitoring is €7 per device per month with a €150 monthly minimum. The minimum term is 3 months, then you can cancel with 30 days' notice. Larger environments get a fixed quote after a consultation.</p></details>
+      <details><summary>How can I get started?</summary><p>Book a free consultation. We'll map your log sources, size the deployment, and give you a fixed quote. Wazuh is typically running within two weeks, followed by 14 days of tuning.</p></details>
     </div>
   </div>
 </section>
@@ -290,27 +483,36 @@
 <section class="dark" id="contact">
   <div class="wrap two">
     <div>
-      <h2>See Wazuh in action on a live installation</h2>
-      <p class="lead">We'll walk you through a running, standard Wazuh installation, so you can see the actual interface, alerts and reports before you decide.</p>
-      <p class="lead">If you'd rather go straight to a quote, a short scoping call is all it takes: we map your log sources, size the deployment, and give you a fixed quote.</p>
-      <p class="contact-list"><a href="mailto:info@obserion.com">info@obserion.com</a><br>Belgrade, Serbia</p>
+      <h2>Book a free consultation</h2>
+      <p class="lead">Tell us briefly what you have and what worries you. In the call we go through your infrastructure and tell you what we would do and what it costs.</p>
+      <p class="lead">If you like, we will also walk you through a live, standard Wazuh installation.</p>
+      <dl class="contact-list">
+        <div><dt>Email</dt><dd><a data-mail href="mailto:info@obserion.com">info@obserion.com</a></dd></div>
+        <div><dt>Location</dt><dd data-fill="company.city">Belgrade, Serbia</dd></div>
+        <div data-block hidden><dt>Address</dt><dd data-fill="company.address"></dd></div>
+        <div data-block hidden><dt>Working hours</dt><dd data-fill="support.hours"></dd></div>
+        <div data-block hidden><dt>We reply</dt><dd data-fill="support.replyTime"></dd></div>
+      </dl>
     </div>
-    <form class="form" id="contactForm">
+    <form class="form" id="contactForm" novalidate>
+      <div><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="e-name"><p class="err" id="e-name" hidden></p></div>
+      <div><label for="f-email">Business email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="e-email"><p class="err" id="e-email" hidden></p></div>
       <div class="pair">
-        <div><label for="f-first">First name</label><input id="f-first" name="first" type="text" autocomplete="given-name" required></div>
-        <div><label for="f-last">Last name</label><input id="f-last" name="last" type="text" autocomplete="family-name" required></div>
+        <div><label for="f-company">Company <i>(optional)</i></label><input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160"><p class="err" id="e-company" hidden></p></div>
+        <div><label for="f-devices">Number of devices <i>(optional)</i></label><input id="f-devices" name="devices" type="text" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="For example 30"><p class="err" id="e-devices" hidden></p></div>
       </div>
-      <div><label for="f-email">Business email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-      <div><label for="f-company">Company <i>(optional)</i></label><input id="f-company" name="company" type="text" autocomplete="organization"></div>
-      <div><label for="f-service">Service</label><select id="f-service" name="service"><option>SIEM Deployment</option><option>Deployment + Managed Monitoring</option><option>Firewall &amp; Fortinet</option><option>Not sure yet</option></select></div>
-      <div><label for="f-message">Message <i>(optional)</i></label><textarea id="f-message" name="message" placeholder="For example: how many computers and servers, which firewall you use"></textarea></div>
-      <button class="btn btn-main" type="submit">Prepare email</button>
-      <p class="note">The button opens your email program with the message ready, and you send it yourself. By sending it you agree that we use your details to reply to your inquiry. See our <a href="privacy.html">Privacy Policy</a>.</p>
-      <div class="ready" id="ready" role="status" hidden>
-        <p><b>Email program didn't open?</b> Copy the message and send it to <a href="mailto:info@obserion.com">info@obserion.com</a>.</p>
-        <textarea id="readyText" readonly aria-label="Prepared message"></textarea>
-        <button class="btn btn-line" type="button" id="copyBtn">Copy message</button>
+      <div><label for="f-service">Service you are interested in</label><select id="f-service" name="service"><option value="unsure">Not sure yet</option><option value="assessment">Security assessment</option><option value="siem">SIEM deployment</option><option value="monitoring">Deployment and managed monitoring</option><option value="network">Network and firewall</option></select><p class="err" id="e-service" hidden></p></div>
+      <div><label for="f-message">Message <i>(optional)</i></label><textarea id="f-message" name="message" maxlength="4000" placeholder="For example: which servers and firewall you have, and what worries you"></textarea><p class="err" id="e-message" hidden></p></div>
+      <div class="trap" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn-main" type="submit">Send message</button>
+      <div class="result ok" id="sent" role="status" tabindex="-1" hidden><p><b>Your message was sent.</b> We will reply to the email address you gave us.</p></div>
+      <div class="result bad" id="notSent" role="alert" tabindex="-1" hidden>
+        <p><b>Your message was not sent.</b> <span id="notSentWhy"></span></p>
+        <textarea id="readyText" readonly aria-label="Your message"></textarea>
+        <div class="pair"><a class="btn btn-main" id="mailLink" href="mailto:info@obserion.com">Open email</a><button class="btn btn-line" type="button" id="copyBtn">Copy message</button></div>
       </div>
+      <noscript><p class="note">The form needs JavaScript. Please write to info@obserion.com.</p></noscript>
+      <p class="note">We use your details only to reply to your inquiry. See our <a href="privacy.html">Privacy Policy</a>.</p>
     </form>
   </div>
 </section>
@@ -318,17 +520,33 @@
 
 <footer class="foot dark">
   <div class="wrap">
-    <p>© 2026 Obserion, Belgrade, Serbia. Wazuh, FortiGate and MITRE ATT&amp;CK are trademarks of their respective owners.</p>
+    <div class="foot-main">
+      <p><b>Obserion</b>, <span data-fill="company.city">Belgrade, Serbia</span><br><a data-mail href="mailto:info@obserion.com">info@obserion.com</a></p>
+      <dl class="legal" data-block hidden>
+        <div data-block hidden><dt>Company</dt><dd data-fill="company.legalName"></dd></div>
+        <div data-block hidden><dt>Address</dt><dd data-fill="company.address"></dd></div>
+        <div data-block hidden><dt>Registration number</dt><dd data-fill="company.registrationNumber"></dd></div>
+        <div data-block hidden><dt>Tax ID</dt><dd data-fill="company.taxId"></dd></div>
+      </dl>
+    </div>
     <ul>
-      <li><a href="mailto:info@obserion.com">info@obserion.com</a></li>
+      <li><a href="assessments.html">Cybersecurity assessments</a></li>
+      <li><a href="monitoring.html">Managed security monitoring</a></li>
+      <li><a href="network-security.html">Network and firewall security</a></li>
+    </ul>
+    <ul>
+      <li><a href="#demo">View the Wazuh demo</a></li>
+      <li><a href="#pricing">Pricing</a></li>
       <li><a href="privacy.html">Privacy Policy</a></li>
     </ul>
+    <p class="marks">© 2026 Obserion. Wazuh, Elastic, Fortinet, FortiGate, Suricata and MITRE ATT&amp;CK are trademarks of their respective owners.</p>
   </div>
 </footer>
 
+<script src="content.js"></script>
+<script src="assets/site.js"></script>
 <script src="assets/scene3d.js"></script>
 <script src="assets/eye.js"></script>
-<script src="assets/site.js"></script>
 <script src="assets/demo.js"></script>
 </body>
 </html>
